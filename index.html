@@ -161,6 +161,9 @@ body:not(.who) #how{display:none}.hw{background:var(--card);border-radius:10px;m
 #q{width:32px;height:32px;border-radius:8px;background:var(--slot);font-weight:800;font-size:15px;flex:none}#rf{min-height:32px;height:32px;border-radius:8px;padding:0 10px;font-size:13px}.bar{min-height:44px;gap:8px}#q,#rf{position:relative}#q::after,#rf::after{content:"";position:absolute;inset:-6px -3px}#nm{font-size:13px}#q[hidden]{display:none}
 #hp{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 28px));max-height:80vh;padding:14px;overflow:auto}#hp::backdrop{background:rgba(0,0,0,.65)}
 .ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.ht b{font:400 22px/1 var(--fd)}.ht button{background:var(--slot);border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}
+.n-op{color:#f5d565}.n-ak{color:#ff8f8f}.n-ac{color:#7ee59a}.n-bb{color:#c9a6ff}
+.dn.n-op{background:#f5d565}.dn.n-ak{background:#ff9c9c}.dn.n-ac{background:#8ae8a4}.dn.n-bb{background:#d0b2ff}.dn[class*=n-]{color:#0e1526}
+.g .mine .hit .tn{background:#1c0e04;border-radius:5px;padding:3px 5px;font-size:13.5px;letter-spacing:-.6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 body.who #hd,body.who .bar,body.who .tabs{display:none}
 </style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="q" aria-label="도움말" hidden>?</button><button id="rf">새로고침</button></div>
@@ -175,6 +178,9 @@ var S=null,T='map',I=-1,ME='',SKIP=false;try{ME=localStorage.getItem('ia_name')|
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var RC={'오프너':'op','에이스 킬러':'ak','에이스':'ac','백투백 히터':'bb'};
 function role(r){return r&&RC[r]?'<span class="role '+RC[r]+'">'+E(r)+'</span>':''}
+// 상대 이름: 역할 색 (오프너 노랑, 에이스 킬러 빨강, 에이스 초록, 백투백 히터 보라)
+function rc(r){return RC[r]?' n-'+RC[r]:''}
+function TN(n,st){var r='';S.blocks.forEach(function(b){if(b.stadium===st)b.defs.forEach(function(d){if(d.name===n)r=d.role})});return RC[r]?'<span class="tn'+rc(r)+'">'+E(n)+'</span>':E(n)}
 function R(n){var x=S.roles[n];return x||''}
 function N(n){return Number(n).toLocaleString('ko-KR')}
 function ban(d){return d.atk.indexOf('금지')>=0}
@@ -186,7 +192,7 @@ function vAll(){
     h+='<section class="st'+(b.plan==='점령'?' go':'')+'" id="s'+i+'"><div class="sh"><b>'+E(b.stadium)+'</b>'+(b.home?'<span class="home">홈</span>':'')+'<span class="r">'+E(pl[b.plan]||b.plan)+(b.pts!==''&&b.pts!=null?' '+E(b.pts)+'점':'')+'</span></div>';
     b.defs.forEach(function(d){
       var m=d.seq.filter(function(q){return !q.spare}),sp=d.seq.filter(function(q){return q.spare});
-      h+='<div class="d"><div class="dh"><span class="dn">'+E(d.name)+'</span>'+role(d.role)+'<span class="rk">'+(d.club?'클럽 라인업':d.rank?N(d.rank)+'위':'')+'</span></div>';
+      h+='<div class="d"><div class="dh"><span class="dn'+rc(d.role)+'">'+E(d.name)+'</span>'+role(d.role)+'<span class="rk">'+(d.club?'클럽 라인업':d.rank?N(d.rank)+'위':'')+'</span></div>';
       if(ban(d)) h+='<div class="ban">공격 금지 (치지 마세요)</div>';
       else{
         h+='<ul class="a">';
@@ -204,9 +210,9 @@ function vPpl(){
   var h=mine(),f=[],bn=[];
   S.blocks.forEach(function(b){b.defs.forEach(function(d){
     if(ban(d)) bn.push(E(d.name)+' ('+E(b.stadium)+')');
-    var q=d.seq[0]; if(q&&R(q.who)==='오프너') f.push('<div>오프너 첫 공격: <b>'+E(q.who)+'</b> → '+E(d.name)+' ('+E(b.stadium)+')</div>');
+    var q=d.seq[0]; if(q&&R(q.who)==='오프너') f.push('<div>오프너 첫 공격: <b>'+E(q.who)+'</b> → '+TN(d.name,b.stadium)+' ('+E(b.stadium)+')</div>');
   })});
-  S.kla.forEach(function(k){f.push('<div>클라: <b>'+E(k.who)+'</b> → '+E(k.target)+' ('+E(k.stadium)+') '+E(k.n)+'회</div>')});
+  S.kla.forEach(function(k){f.push('<div>클라: <b>'+E(k.who)+'</b> → '+TN(k.target,k.stadium)+' ('+E(k.stadium)+') '+E(k.n)+'회</div>')});
   if(f.length) h+='<div class="box"><h2>오프너·클라가 먼저 칠 상대</h2>'+f.join('')+'<div class="spare" style="margin-top:6px">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요</div></div>';
   if(bn.length) h+='<div class="box"><h2>공격 금지 (치지 마세요)</h2><div class="ban">'+bn.join('<br>')+'</div></div>';
   h+='<div class="g"><div class="list">'+S.people.filter(function(p){return p.name!==ME&&p.t.filter(String).length}).map(function(p){return man(p.name,p.role,p.t)}).join('')+'</div>'+(S.late.length?'<h2>후발대</h2><div class="list">'+S.late.filter(function(p){return p.who!==ME}).map(function(p){return man(p.who,R(p.who),p.t||[],'중간 오더 때 정합니다')}).join('')+'</div>':'')+'</div>';
@@ -232,6 +238,7 @@ function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].
 function smp(s){ // 견본에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
   var K=s.kla,ds=[];if(K.length<3) return;
   s.blocks.forEach(function(b){b.defs.forEach(function(d){if(!d.club&&d.rank&&d.atk.indexOf('금지')<0&&s.roles[d.atk[0]]!=='오프너'&&!K.some(function(k){return k.target===d.name}))ds.push({st:b.stadium,n:d.name,r:d.rank})})});
+  s.blocks.forEach(function(b,i){if(b.home)[1,2].forEach(function(k){if(b.defs[k]&&!b.defs[k].role)b.defs[k].role='에이스 킬러'});else if(i===1&&b.defs[0]&&!b.defs[0].role)b.defs[0].role='오프너'});
   ds.sort(function(a,b){return a.r-b.r});
   [[0,false],[2,true]].forEach(function(q){var k=K[q[0]],x=ds.filter(function(d){return (d.st===k.stadium)===q[1]})[0];if(x){ds.splice(ds.indexOf(x),1);k.n=1;K.push({who:k.who,n:1,target:x.n,stadium:x.st})}});
 }
@@ -240,7 +247,7 @@ function map(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점�
 function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1)%z],n=ORD[(I+1)%z],g=b.plan==='점령';
  return '<div class="stw"><div class="nav"><button data-m="-1">'+AR(1)+p+'</button><button class="mid" data-v="1">구장 전체</button><button data-m="1">'+n+AR(0)+'</button></div><div class="pl '+(g?'go':'')+'">'+'<div class="in"><b>'+b.stadium+' 구장</b>'+(b.home?'<span class="home">홈</span>':'')+'<dl><dt>공격 점수</dt><dd>'+b.cur+'/'+b.max+'</dd><dt>구장 점령</dt><dd class="'+(g?'g':'f')+'">'+(g?'노림 +'+(b.home?10:5):'안 노림')+'</dd></dl></div></div>'+
  b.defs.slice().sort(function(x,y){return (O[y.name]?1:0)-(O[x.name]?1:0)}).map(function(d){var q=pts(d),t=d.team,m=d.atk;
-  var h='<div class="d'+(O[d.name]?' my':'')+'">'+(O[d.name]?'<div class="tg2">'+wds(O[d.name])+'</div>':'')+'<div class="dh">'+(t?'<span class="tm">'+E(t)+'</span>':'')+'<span class="nm">'+E(d.name)+'</span>'+role(d.role)+'<span class="rk">'+(d.club?'클럽 라인업':d.rank?'<b>'+Number(d.rank).toLocaleString('ko-KR')+'</b>위':'')+'</span></div>';
+  var h='<div class="d'+(O[d.name]?' my':'')+'">'+(O[d.name]?'<div class="tg2">'+wds(O[d.name])+'</div>':'')+'<div class="dh">'+(t?'<span class="tm">'+E(t)+'</span>':'')+'<span class="nm'+rc(d.role)+'">'+E(d.name)+'</span>'+role(d.role)+'<span class="rk">'+(d.club?'클럽 라인업':d.rank?'<b>'+Number(d.rank).toLocaleString('ko-KR')+'</b>위':'')+'</span></div>';
   if(m.indexOf('금지')>=0) return h+'<div class="ban">공격 금지 (치지 마세요)</div></div>';
   var kl=S.kla.filter(function(x){return x.target===d.name&&x.stadium===b.stadium});if(kl.length)h+='<div class="kl">클라 먼저: '+kl.map(function(x){return '<b>'+E(x.who)+'</b> '+E(x.n)+'회'}).join(', ')+'</div>';
   h+='<div class="c3">'+[0,1,2].map(function(k){var x=m[k];return x==='공격 성공'?'<div class="ok">'+CK+'공격 성공</div>':x?'<div class="hit'+(x===ME?' me':'')+'"><em>+'+q[k]+'</em>'+E(x)+role(R(x))+'</div>':'<div class="no"><em>+'+q[k]+'</em></div>'}).join('')+'</div>';
@@ -248,8 +255,8 @@ function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1
 function B(n){return S.blocks.filter(function(b){return b.stadium===n})[0]}
 function OR(){return ORD.filter(B)}
 function head(){return '<div class="sc"><div class="a">이천의아리아<small>계획 '+E(S.plan||0)+'점</small></div><div class="c"><b>'+E(S.ours||0)+'</b><small>지금 점수</small></div><div class="a b">'+E(S.club)+'<small>'+E(S.date)+'</small></div></div>'}
-function cells(a){return '<div class="c3">'+[0,1,2].map(function(k){var z=a[k]?a[k].replace(/ \(예비\)$/,''):'',m=z.match(/^(.*)\(([^()]*)\)$/);return m?'<div class="hit">'+E(m[1])+'<small>'+E(m[2])+(z!==a[k]?' 예비':'')+'</small></div>':a[k]?'<div class="hit">'+E(a[k])+'</div>':'<div class="no"></div>'}).join('')+'</div>'}
-function kla(n){return S.kla.filter(function(x){return x.who===n}).map(function(x){return '<div class="kl">클라 먼저: <b>'+E(x.target)+'</b> ('+E(x.stadium)+') '+E(x.n)+'회</div>'}).join('')}
+function cells(a){return '<div class="c3">'+[0,1,2].map(function(k){var z=a[k]?a[k].replace(/ \(예비\)$/,''):'',m=z.match(/^(.*)\(([^()]*)\)$/);return m?'<div class="hit">'+TN(m[1],m[2])+'<small>'+E(m[2])+(z!==a[k]?' 예비':'')+'</small></div>':a[k]?'<div class="hit">'+E(a[k])+'</div>':'<div class="no"></div>'}).join('')+'</div>'}
+function kla(n){return S.kla.filter(function(x){return x.who===n}).map(function(x){return '<div class="kl">클라 먼저: <b>'+TN(x.target,x.stadium)+'</b> ('+E(x.stadium)+') '+E(x.n)+'회</div>'}).join('')}
 function man(n,r,a,none){var t=a.filter(String);return '<div class="r"><div class="rh"><span class="nm">'+E(n)+'</span>'+role(r)+'<span class="n">'+(t.length?'칠 상대 '+t.length:'')+'</span></div>'+kla(n)+(t.length?cells(t):none?'<div class="kl">'+none+'</div>':'')+'</div>'}
 function mine(){
   if(!ME) return '';
