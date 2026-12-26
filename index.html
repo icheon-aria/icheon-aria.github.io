@@ -155,10 +155,13 @@ h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere
 .tg2{display:flex;gap:6px;margin-bottom:9px}.tg2 .wd{margin:0;padding:5px 11px;font-size:14.5px}.g .d.my .nm{font-size:20px}
 .sb td.go,.st.go .sh,.sb .lg i,.g .map .go .tg,.g .pl.go .in,.wd.ow{background:#1f7a55;color:#fff}.g .map .go .tg{border-color:#3f9d76}
 .g .map .tg{min-height:56px;display:flex;flex-direction:column;justify-content:center}.g .map .go .s{font-weight:800;font-size:14px}.g .mid0{padding-top:24px}.g .mid0 .wd{margin:12px 0 4px}
+#how{background:var(--card);border-radius:10px;margin:6px 0 4px;font-size:15px}#how[hidden]{display:none}#how summary{min-height:44px;display:flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:600;color:#dbe4fb;list-style:none}#how summary::-webkit-details-marker{display:none}#how summary::after{content:"";width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 auto}#how[open] summary::after{transform:rotate(225deg);margin-top:5px}
+#how>div{padding:0 14px 12px}#how h3{font-size:15px;margin:4px 0 4px;color:#b4c6ff}#how ol{margin:0 0 6px;padding-left:22px;line-height:1.6}#how li{margin:3px 0}#how .lk{padding:0}
 body.who #hd,body.who .bar,body.who .tabs{display:none}
 </style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="rf">새로고침</button></div>
 <div id="kk" hidden><span>홈 화면에 추가하려면 사파리로 열어 주세요</span><button>사파리로 열기</button></div>
+<details id="how" hidden><summary>바탕화면에 추가하는 법</summary><div></div></details>
 <div class="tabs"><button data-t="map" class="on">구장</button><button data-t="all">전체 보기</button><button data-t="ppl">참여 현황</button></div>
 <div id="m"><div class="msg">오더를 불러오고 있습니다.</div></div></div>
 <script>
@@ -279,6 +282,16 @@ function load(n){
   });
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&Date.now()-last>30000)load()});
+(function(){
+  var h=document.getElementById('how'),u=navigator.userAgent,kt=/KAKAOTALK/i.test(u),off=false;try{off=localStorage.getItem('ia_how')==='1'}catch(e){}
+  if(off||navigator.standalone||matchMedia('(display-mode: standalone)').matches) return;
+  var ip=(kt?'<li>위에 있는 <b>사파리로 열기</b>를 누릅니다</li>':'')+'<li>사파리에서 <b>공유</b> 버튼을 누릅니다. 안 보이면 주소창 옆 <b>점 세 개</b>를 먼저 누르세요</li><li>아래로 내려 <b>홈 화면에 추가</b>를 누릅니다</li><li><b>추가</b>를 누르면 끝입니다</li>',
+      an=(kt?'<li>위에 있는 <b>크롬으로 열기</b>를 누릅니다</li>':'')+'<li>크롬 오른쪽 위 <b>점 세 개</b>를 누릅니다</li><li><b>홈 화면에 추가</b>를 누릅니다</li><li><b>추가</b> 또는 <b>설치</b>를 누르면 끝입니다</li>',
+      A=/Android/i.test(u),P=/iPhone|iPad|iPod/i.test(u);
+  h.querySelector('div').innerHTML=(P?'<ol>'+ip+'</ol>':A?'<ol>'+an+'</ol>':'<h3>아이폰</h3><ol>'+ip+'</ol><h3>안드로이드</h3><ol>'+an+'</ol>')+'<button class="lk">이 안내 숨기기</button>';
+  h.querySelector('button').onclick=function(){h.hidden=true;try{localStorage.setItem('ia_how','1')}catch(e){}};
+  h.hidden=!K;
+})();
 if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');AD=/Android/i.test(navigator.userAgent),ext=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
   if(AD){kb.querySelector('span').textContent='홈 화면에 추가하려면 크롬으로 열어 주세요';kb.querySelector('button').textContent='크롬으로 열기'}
   kb.hidden=false;kb.querySelector('button').onclick=function(){
