@@ -214,12 +214,12 @@ function mk(n){ // 이 구장에서 내가 맡은 상대: 이름 -> 클라/공�
   var o={};if(!ME) return o;
   var p=S.people.filter(function(x){return x.name===ME})[0];if(!p||!p.t.filter(String).length)p=S.late.filter(function(x){return x.who===ME})[0];
   (p&&p.t||[]).filter(String).forEach(function(x){var s=/ \(예비\)$/.test(x),m=x.replace(/ \(예비\)$/,'').match(/^(.*)\(([^()]*)\)$/);if(m&&m[2]===n)(o[m[1]]=o[m[1]]||{})[s?'s':'a']=1});
-  S.kla.forEach(function(k){if(k.who===ME&&k.stadium===n)(o[k.target]=o[k.target]||{}).k=1});
+  S.kla.forEach(function(k){if(k.who===ME&&k.stadium===n){var c=o[k.target]=o[k.target]||{};c.k=(c.k||0)+(+k.n||1)}});
   return o;
 }
 var WD=[['k','클라 던질 곳',' kw'],['a','공격할 곳',''],['s','예비로 칠 곳',' sw']];
-function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+'</span>'}).join('')}
-function my(n){var o=mk(n),u={};Object.keys(o).forEach(function(k){Object.keys(o[k]).forEach(function(q){u[q]=1})});var h=wds(u);return h?'<div class="wds">'+h+'</div>':''}
+function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+(w[0]==='k'&&o.k>1?' *'+o.k:'')+'</span>'}).join('')}
+function my(n){var o=mk(n),u={};Object.keys(o).forEach(function(k){Object.keys(o[k]).forEach(function(q){u[q]=q==='k'?(u.k||0)+o[k].k:1})});var h=wds(u);return h?'<div class="wds">'+h+'</div>':''}
 function map(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return b.stadium});
  return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다</div></div>'}
 function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1)%z],n=ORD[(I+1)%z],g=b.plan==='점령';
