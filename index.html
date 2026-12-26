@@ -298,13 +298,13 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='b9a7ee0305',vb=false;
+var VER='7472b9fa2f',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     vb=false;t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===VER||(window.WR&&WR()))return;
     var u=new URL(location.href),n=0;try{var o=(sessionStorage.getItem('ia_v')||'').split(' ');if(o[0]===t)n=+o[1]||0;if(n>=3&&Date.now()-(+o[2]||0)<300000)return;sessionStorage.setItem('ia_v',t+' '+(n>=3?1:n+1)+' '+Date.now())}catch(e){if(QP.get('v')===t)return}
-    u.searchParams.set('v',t+(n?'-'+n:''));location.replace(u.href)
+    u.searchParams.set('v',t+(n?'-'+n:''));if(window.SV)SV();location.replace(u.href)
   }).catch(function(){vb=false})}
 setInterval(ver,60000);setTimeout(ver,1500);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});
@@ -358,7 +358,9 @@ var REQ,RK;(function(){
   function post(b){b.k=K;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
   function er(t){var e=L.querySelector('.er');if(e)e.textContent=t||''}
   // 요청 종류: 번호 순서대로 [이름, 언제 쓰는지, 쓰는 칸 예시]
-  var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1;RK=function(){kind=-1};window.WR=function(){return wait||(kind>=0&&!!keep.trim())};
+  var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1,ty=0;RK=function(){kind=-1};window.WR=function(){return wait||Date.now()-ty<10000};
+  window.SV=function(){try{if(kind>=0)sessionStorage.setItem('ia_d',JSON.stringify([kind,keep]))}catch(e){}};
+  try{var sd=JSON.parse(sessionStorage.getItem('ia_d')||'null');sessionStorage.removeItem('ia_d');if(sd&&KD[sd[0]]){kind=sd[0];keep=String(sd[1]||'');T='req'}}catch(e){}
   function rows(){var e=L.querySelector('.ls');if(!e)return;e.innerHTML='<h3>내가 보낸 요청</h3>'+(list===null?'<p>불러오는 중</p>':list==='x'?'<p>불러오지 못했습니다. 다시 눌러 주세요.</p>':!list.length?'<p>아직 없습니다.</p>':list.map(function(r){var q=r[4]==='질문 사항';return '<div class="q1"><small><span>'+E(r[4]||'오더 수정 요청하기')+'</span><span>'+E(r[0].slice(5))+'</span></small>'+E(r[2])+(q&&r[3]?'<div class="an"><b>답변</b> '+E(r[3])+'</div>':'<div class="as">'+E(r[3]||(q?'답변 전':'확인 전'))+'</div>')+'</div>'}).join(''))}
   // 오더 수정은 그날 오더가 올라와 있을 때만, 나머지는 언제든지
   function today(){return !!(S&&S.club&&String(S.date)>=new Date(Date.now()+324e5).toISOString().slice(0,10))}
@@ -371,7 +373,7 @@ var REQ,RK;(function(){
       return}
     var k=KD[kind];
     L.innerHTML='<button class="bk">뒤로</button><h2>'+k[0]+'</h2><p><b>'+E(ME)+'</b> 이름으로 보냅니다.</p><textarea maxlength="300" aria-label="'+k[0]+'" placeholder="'+k[2]+'"></textarea><button class="go">보내기</button><div class="er" role="status"></div>';
-    var a=L.querySelector('textarea'),g=L.querySelector('.go');a.value=keep;a.oninput=function(){keep=a.value;er()};
+    var a=L.querySelector('textarea'),g=L.querySelector('.go');a.value=keep;a.oninput=function(){keep=a.value;ty=Date.now();er()};
     L.querySelector('.bk').onclick=function(){kind=-1;REQ()};
     g.onclick=function(){if(wait)return;if(!a.value.trim())return er(MSG.empty);wait=true;g.disabled=true;g.textContent='보내는 중';er();
       post({t:'req',kind:k[0],text:a.value}).then(function(r){if(r.ok){keep='';kind=-1;REQ();seq++;list=r.list;rows();var m=document.createElement('div');m.className='er';m.textContent='보냈습니다.';L.insertBefore(m,L.querySelector('.ls'))}else er(MSG[r.err]||'보내지 못했습니다. 다시 눌러 주세요.')}).catch(function(){er('보내지 못했습니다. 다시 눌러 주세요.')}).then(function(){wait=false;g.disabled=false;g.textContent='보내기'})};
@@ -388,5 +390,5 @@ document.getElementById('m').onclick=function(e){
   I=b.dataset.i?+b.dataset.i:-1;draw();window.scrollTo(0,0)};
 var X=null;document.addEventListener('touchstart',function(e){var q=e.touches[0];X=e.touches.length===1&&q.clientX>24&&q.clientX<innerWidth-24?[q.clientX,q.clientY]:null},{passive:true});
 document.addEventListener('touchend',function(e){if(!S||T!=='map'||I<0||!X)return;var q=e.changedTouches[0],dx=q.clientX-X[0],dy=q.clientY-X[1];X=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?1:-1)},{passive:true});
-document.getElementById('rf').onclick=function(){load()}; load();
+document.getElementById('rf').onclick=function(){load();ver()}; load();
 </script></body></html>
