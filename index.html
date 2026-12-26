@@ -237,7 +237,7 @@ function mk(n){ // 이 구장에서 내가 맡은 상대: 이름 -> 클라/공�
 var WD=[['k','클라 던질 곳',' kw'],['a','공격할 곳',''],['s','예비로 칠 곳',' sw']];
 function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+(w[0]==='k'&&o.k>1?' *'+o.k:'')+'</span>'}).join('')}
 function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].k)h+=wds({k:o[q].k});if(o[q].a)u.a=1;if(o[q].s)u.s=1});h+=wds(u);return h?'<div class="wds">'+h+'</div>':''}
-function smp(s){ // 견본에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
+function smp(s){ // TEST에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
   var K=s.kla,ds=[];if(K.length<3) return;
   s.blocks.forEach(function(b){b.defs.forEach(function(d){if(!d.club&&d.rank&&d.atk.indexOf('금지')<0&&s.roles[d.atk[0]]!=='오프너'&&!K.some(function(k){return k.target===d.name}))ds.push({st:b.stadium,n:d.name,r:d.rank})})});
   s.blocks.forEach(function(b,i){if(b.home)[1,2].forEach(function(k){if(b.defs[k]&&!b.defs[k].role)b.defs[k].role='에이스 킬러'});else if((i===0||i===6)&&b.defs[1]&&!b.defs[1].role)b.defs[1].role='오프너'});
@@ -272,7 +272,7 @@ function draw(){
   document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.t===T?'on':''});
   if(!S) return;
   var hd=document.getElementById('hd');hd.innerHTML=S.club?head():'<h1>이천의아리아 오더</h1>';hd.hidden=T==='map'&&I>=0;
-  document.getElementById('su').innerHTML=(DM?'<span class="demo">견본</span>A.C.E전 첫 오더':E(S.now)+' 기준');
+  document.getElementById('su').innerHTML=(DM?'<span class="demo">TEST</span>A.C.E전 첫 오더':E(S.now)+' 기준');
   document.getElementById('m').innerHTML=S.blocks.length&&S.club?(T==='all'?vAll():T==='ppl'?vPpl():'<div class="g">'+(I<0?map():st())+'</div>'):'<div class="msg">아직 올라온 오더가 없습니다.</div>';
 }
 var API='https://script.google.com/macros/s/AKfycbxEpefSYjrLoOJGzS62XuLvXqi_M9bv-rKP7gXRQTe7M4FWq8rcJr1TyhWlO8-u0aUY0Q/exec',QP=new URLSearchParams(location.search),K=QP.get('k')||'',DM=QP.get('s')==='1',busy=false,last=0;
@@ -335,7 +335,7 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');
 // 요청: 보내기 + 내가 보낸 요청만 보기
 (function(){
   var d=document.getElementById('rq'),L=document.getElementById('rl'),list=null,keep='',wait=false,seq=0;
-  var MSG={demo:'견본에서는 요청이 저장되지 않습니다.',fast:'방금 보냈습니다. 15초 뒤에 다시 보내 주세요.',many:'하루에 10개까지만 보낼 수 있습니다.',long:'300자까지만 쓸 수 있습니다.',empty:'내용을 써 주세요.',name:'이름을 다시 골라 주세요.',busy:'잠시 뒤 다시 눌러 주세요.'};
+  var MSG={demo:'TEST에서는 요청이 저장되지 않습니다.',fast:'방금 보냈습니다. 15초 뒤에 다시 보내 주세요.',many:'하루에 10개까지만 보낼 수 있습니다.',long:'300자까지만 쓸 수 있습니다.',empty:'내용을 써 주세요.',name:'이름을 다시 골라 주세요.',busy:'잠시 뒤 다시 눌러 주세요.'};
   function cl(){if(d.close)d.close();else d.removeAttribute('open')}
   function post(b){b.k=K;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
   function er(t){var e=L.querySelector('.er');if(e)e.textContent=t||''}
