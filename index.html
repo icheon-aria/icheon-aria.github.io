@@ -238,7 +238,7 @@ function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].
 function smp(s){ // 견본에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
   var K=s.kla,ds=[];if(K.length<3) return;
   s.blocks.forEach(function(b){b.defs.forEach(function(d){if(!d.club&&d.rank&&d.atk.indexOf('금지')<0&&s.roles[d.atk[0]]!=='오프너'&&!K.some(function(k){return k.target===d.name}))ds.push({st:b.stadium,n:d.name,r:d.rank})})});
-  s.blocks.forEach(function(b,i){if(b.home)[1,2].forEach(function(k){if(b.defs[k]&&!b.defs[k].role)b.defs[k].role='에이스 킬러'});else if(i===1&&b.defs[0]&&!b.defs[0].role)b.defs[0].role='오프너'});
+  s.blocks.forEach(function(b,i){if(b.home)[1,2].forEach(function(k){if(b.defs[k]&&!b.defs[k].role)b.defs[k].role='에이스 킬러'});else if((i===0||i===6)&&b.defs[1]&&!b.defs[1].role)b.defs[1].role='오프너'});
   ds.sort(function(a,b){return a.r-b.r});
   [[0,false],[2,true]].forEach(function(q){var k=K[q[0]],x=ds.filter(function(d){return (d.st===k.stadium)===q[1]})[0];if(x){ds.splice(ds.indexOf(x),1);k.n=1;K.push({who:k.who,n:1,target:x.n,stadium:x.st})}});
 }
