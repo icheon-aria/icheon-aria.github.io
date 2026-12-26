@@ -153,6 +153,8 @@ h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere
 .g .map .ln{position:absolute;left:16.6%;right:16.6%;top:44px;bottom:70px;border:2px solid var(--line);border-bottom:0}.g .mid0{position:relative;grid-area:2/2/5/3;left:0;top:0;width:auto;padding-top:34px}
 .map .wd{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}.map .wd.lw{font-size:12px;letter-spacing:-.8px}.g .map .tg{padding:6px 3px}.wds{margin:0}
 .g .d.my{background:#1d2a4a;box-shadow:inset 0 0 0 2px #b4c6ff}.tg2{display:flex;gap:6px;margin-bottom:9px}.tg2 .wd{margin:0;padding:5px 11px;font-size:14.5px}.g .d.my .nm{font-size:20px}.g .d.my .me{background:#2f55c8}
+.sb td.go,.st.go .sh,.sb .lg i,.g .map .go .tg,.g .pl.go .in,.wd.ow{background:#6b45bd;color:#fff}.g .map .go .tg{border-color:#8a68d6}
+.g .map .tg{min-height:56px;display:flex;flex-direction:column;justify-content:center}.g .map .go .s{font-weight:800;font-size:14px}.g .mid0{padding-top:24px}.g .mid0 .wd{margin:12px 0 4px}
 body.who #hd,body.who .bar,body.who .tabs{display:none}
 </style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="rf">새로고침</button></div>
@@ -206,7 +208,7 @@ var XY={'고척':'1/1','잠실':'1/2','수원':'1/3','인천':'2/1','대구':'2/
 var CK='<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 11l7 7L23 4" fill="none" stroke="#6fb98a" stroke-width="3.500"/></svg>';
 function pts(d){return d.club?[3,2,1]:d.role==='에이스'?[6,4,2]:[5,3,2]}
 function left(b){return b.defs.reduce(function(a,d){return a+(d.atk.indexOf('금지')>=0?0:d.atk.filter(function(x){return x&&x!=='공격 성공'}).length)},0)}
-function ic(g){var c=g?'#8aa8ff':'#4c5f88';return '<svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="38" rx="55" ry="28" fill="#1b2540" stroke="'+c+'" stroke-width="3"/><ellipse cx="60" cy="38" rx="42" ry="20" fill="#0e1526"/><path d="M60 57L27 35Q60 11 93 35Z" fill="#31497c"/><path d="M60 55L46 45L60 36L74 45Z" fill="#8d7863"/></svg>'}
+function ic(g){var c=g?'#b9a0ff':'#4c5f88';return '<svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="38" rx="55" ry="28" fill="#1b2540" stroke="'+c+'" stroke-width="3"/><ellipse cx="60" cy="38" rx="42" ry="20" fill="#0e1526"/><path d="M60 57L27 35Q60 11 93 35Z" fill="#31497c"/><path d="M60 55L46 45L60 36L74 45Z" fill="#8d7863"/></svg>'}
 function AR(l){return '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="'+(l?'M20 3L9 14L20 25':'M10 3L21 14L10 25')+'" fill="none" stroke="currentColor" stroke-width="4"/></svg>'}
 function mk(n){ // 이 구장에서 내가 맡은 상대: 이름 -> 클라/공격/예비
   var o={};if(!ME) return o;
@@ -219,7 +221,7 @@ var WD=[['k','클라 던질 곳',' kw'],['a','공격할 곳',''],['s','예비로
 function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+'</span>'}).join('')}
 function my(n){var o=mk(n),u={};Object.keys(o).forEach(function(k){Object.keys(o[k]).forEach(function(q){u[q]=1})});var h=wds(u);return h?'<div class="wds">'+h+'</div>':''}
 function map(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return b.stadium});
- return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),l=left(b),g=b.plan==='점령';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span><div class="s">'+(l?'칠 칸 '+l:'칠 칸 없음')+'</div>'+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'점령 노리는<br>구장<b>'+GO.map(E).join('<br>')+'</b>':'')+(ORD.some(my)?'표시된 구장을<br>누르면 상대가<br>나옵니다':'구장을 누르면<br>칠 사람이<br>나옵니다')+'</div></div>'}
+ return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다</div></div>'}
 function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1)%z],n=ORD[(I+1)%z],g=b.plan==='점령';
  return '<div class="stw"><div class="nav"><button data-m="-1">'+AR(1)+p+'</button><button class="mid" data-v="1">구장 전체</button><button data-m="1">'+n+AR(0)+'</button></div><div class="pl '+(g?'go':'')+'">'+'<div class="in"><b>'+b.stadium+' 구장</b>'+(b.home?'<span class="home">홈</span>':'')+'<dl><dt>공격 점수</dt><dd>'+b.cur+'/'+b.max+'</dd><dt>구장 점령</dt><dd class="'+(g?'g':'f')+'">'+(g?'노림 +'+(b.home?10:5):'안 노림')+'</dd></dl></div></div>'+
  b.defs.slice().sort(function(x,y){return (O[y.name]?1:0)-(O[x.name]?1:0)}).map(function(d){var q=pts(d),t=d.team,m=d.atk;
