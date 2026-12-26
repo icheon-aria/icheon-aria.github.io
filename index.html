@@ -147,7 +147,7 @@ h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere
 .wh .nl{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin:0 4px;max-width:560px}.wh .nl button{text-align:left;border-top:1px solid var(--line);min-height:52px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
 .lk{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;padding:0 4px}.wh .lk{margin-top:16px}
 .g .r.mine{background:#1d2a4a;padding:14px 12px 14px;margin:6px 0 14px}.g .mine .nm{font:400 27px/1.1 var(--fd)}.g .mine .c3 div{min-height:72px;font-size:16px}.g .mine .kl{font-size:16px;margin:0 0 10px;color:#fff}.g .mine .hit{background:#2f55c8}
-.wd{display:block;background:#8fb0ff;color:#0b1430;border-radius:5px;font-size:13.5px;font-weight:800;line-height:1.2;padding:4px 3px;margin-top:4px;letter-spacing:-.5px;white-space:nowrap}.wds{margin:0 2px 1px}.mid0 .wd{display:inline-block;padding:4px 10px;margin:0 0 5px}
+.wd{display:block;background:#e8853d;color:#1c0e04;border-radius:5px;font-size:13.5px;font-weight:800;line-height:1.2;padding:4px 3px;margin-top:4px;letter-spacing:-.5px;white-space:nowrap}.wds{margin:0 2px 1px}.mid0 .wd{display:inline-block;padding:4px 10px;margin:0 0 5px}
 .kw{background:#ffb0b0;color:#3d0d14}.sw{background:none;color:#fff;box-shadow:inset 0 0 0 1px #dbe4fb}
 .g .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;height:auto!important;align-items:start}.g .map button{position:relative;width:auto;transform:none}
 .g .map .ln{position:absolute;left:16.6%;right:16.6%;top:44px;bottom:70px;border:2px solid var(--line);border-bottom:0}.g .mid0{position:relative;grid-area:2/2/5/3;left:0;top:0;width:auto;padding-top:34px}
@@ -157,10 +157,10 @@ body.who #hd,body.who .bar,body.who .tabs{display:none}
 </style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="rf">새로고침</button></div>
 <div id="kk" hidden><span>홈 화면에 추가하려면 사파리로 열어 주세요</span><button>사파리로 열기</button></div>
-<div class="tabs"><button data-t="map">구장</button><button data-t="all">전체 보기</button><button data-t="ppl" class="on">참여 현황</button></div>
+<div class="tabs"><button data-t="map" class="on">구장</button><button data-t="all">전체 보기</button><button data-t="ppl">참여 현황</button></div>
 <div id="m"><div class="msg">오더를 불러오고 있습니다.</div></div></div>
 <script>
-var S=null,T='ppl',I=-1,ME='',SKIP=false;try{ME=localStorage.getItem('ia_name')||''}catch(e){}
+var S=null,T='map',I=-1,ME='',SKIP=false;try{ME=localStorage.getItem('ia_name')||''}catch(e){}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var RC={'오프너':'op','에이스 킬러':'ak','에이스':'ac','백투백 히터':'bb'};
 function role(r){return r&&RC[r]?'<span class="role '+RC[r]+'">'+E(r)+'</span>':''}
@@ -276,7 +276,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function
 function go(n){var z=OR().length;I=(I+n+z)%z;draw();window.scrollTo(0,0)}
 document.getElementById('nm').onclick=function(){ME='';SKIP=false;draw();window.scrollTo(0,0)};
 document.getElementById('m').onclick=function(e){
-  var n=e.target.closest('.wh button');if(n){if(n.dataset.skip)SKIP=true;else{ME=n.dataset.n;LG=0;try{localStorage.setItem('ia_name',ME)}catch(x){}}T='ppl';I=-1;draw();log();window.scrollTo(0,0);return}
+  var n=e.target.closest('.wh button');if(n){if(n.dataset.skip)SKIP=true;else{ME=n.dataset.n;LG=0;try{localStorage.setItem('ia_name',ME)}catch(x){}}T='map';I=-1;draw();log();window.scrollTo(0,0);return}
   var g=e.target.closest('[data-go]');if(g){document.getElementById('s'+g.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   var b=e.target.closest('.g button');if(!b)return;
   if(b.dataset.m){go(+b.dataset.m);return}
