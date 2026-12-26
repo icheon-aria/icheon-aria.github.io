@@ -219,7 +219,13 @@ function mk(n){ // 이 구장에서 내가 맡은 상대: 이름 -> 클라/공�
 }
 var WD=[['k','클라 던질 곳',' kw'],['a','공격할 곳',''],['s','예비로 칠 곳',' sw']];
 function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+(w[0]==='k'&&o.k>1?' *'+o.k:'')+'</span>'}).join('')}
-function my(n){var o=mk(n),u={};Object.keys(o).forEach(function(k){Object.keys(o[k]).forEach(function(q){u[q]=q==='k'?(u.k||0)+o[k].k:1})});var h=wds(u);return h?'<div class="wds">'+h+'</div>':''}
+function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].k)h+=wds({k:o[q].k});if(o[q].a)u.a=1;if(o[q].s)u.s=1});h+=wds(u);return h?'<div class="wds">'+h+'</div>':''}
+function smp(s){ // 견본에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
+  var K=s.kla,ds=[];if(K.length<3) return;
+  s.blocks.forEach(function(b){b.defs.forEach(function(d){if(!d.club&&d.rank&&d.atk.indexOf('금지')<0&&s.roles[d.atk[0]]!=='오프너'&&!K.some(function(k){return k.target===d.name}))ds.push({st:b.stadium,n:d.name,r:d.rank})})});
+  ds.sort(function(a,b){return a.r-b.r});
+  [[0,false],[2,true]].forEach(function(q){var k=K[q[0]],x=ds.filter(function(d){return (d.st===k.stadium)===q[1]})[0];if(x){ds.splice(ds.indexOf(x),1);k.n=1;K.push({who:k.who,n:1,target:x.n,stadium:x.st})}});
+}
 function map(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return b.stadium});
  return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다</div></div>'}
 function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1)%z],n=ORD[(I+1)%z],g=b.plan==='점령';
@@ -263,7 +269,7 @@ function load(n){
   fetch(API+'?k='+encodeURIComponent(K)+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
     clearTimeout(t);end();last=Date.now();
     if(s.err){S=null;document.getElementById('hd').innerHTML='<h1>이천의아리아 오더</h1>';document.getElementById('hd').hidden=false;document.getElementById('su').textContent='';say('링크가 바뀌었습니다. 단톡에 새로 올라온 링크로 열어 주세요.');return}
-    S=s;draw();log();
+    if(DM)smp(s);S=s;draw();log();
   }).catch(function(){
     clearTimeout(t);
     if(n<3){setTimeout(function(){load(n+1)},[2000,4000,8000][n]);return}
