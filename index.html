@@ -279,7 +279,12 @@ function load(n){
   });
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&Date.now()-last>30000)load()});
-if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');kb.hidden=false;kb.querySelector('button').onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
+if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');AD=/Android/i.test(navigator.userAgent),ext=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
+  if(AD){kb.querySelector('span').textContent='홈 화면에 추가하려면 크롬으로 열어 주세요';kb.querySelector('button').textContent='크롬으로 열기'}
+  kb.hidden=false;kb.querySelector('button').onclick=function(){
+    if(!AD) return ext();
+    setTimeout(function(){if(!document.hidden)ext()},1500); // 크롬이 없으면 기본 브라우저로
+    location.href='intent://'+location.href.replace(/^https?:\/\//,'').replace(/#.*$/,'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){T=b.dataset.t;I=-1;draw();window.scrollTo(0,0)}});
 function go(n){var z=OR().length;I=(I+n+z)%z;draw();window.scrollTo(0,0)}
 document.getElementById('nm').onclick=function(){ME='';SKIP=false;draw();window.scrollTo(0,0)};
