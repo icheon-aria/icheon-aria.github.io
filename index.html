@@ -297,8 +297,8 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
   }).catch(function(){clearTimeout(t);busy=false});
 }
 setInterval(auto,60000);
-// 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='9fa115e3ee',vb=false;
+// (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
+var VER='d1229b1861',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
