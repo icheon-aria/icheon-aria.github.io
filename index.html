@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이아 오더</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1628">
+<meta name="apple-mobile-web-app-title" content="이아 오더">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<meta property="og:title" content="이아 오더"><meta property="og:description" content="이천의아리아 클럽대전 오더"><meta property="og:image" content="https://icheon-aria.github.io/icon-512.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/do-hyeon@5/korean-400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/do-hyeon@5/latin-400.css">
+<style>
+:root{--bg:#0b1628;--card:#12233f;--slot:#1c3358;--line:#2a4470;--ink:#f1f5fb;--mute:#a9b9d3;--gold:#f3c74f;--navy:#0f1e38;--fd:"Do Hyeon",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1200px;margin:0 auto;padding:14px 12px 48px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top>div{flex:1;min-width:0}
+h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere}
+.sub{color:var(--mute);font-size:13px;margin-top:3px}
+#rf{background:var(--slot);border-radius:10px;min-height:44px;padding:0 13px;font-size:15px;white-space:nowrap}
+.tabs{display:flex;position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;gap:6px}
+.tabs button{flex:1;min-height:46px;border-radius:10px;background:var(--card);color:var(--mute);font:400 18px/1 var(--fd)}
+.tabs button.on{background:var(--ink);color:var(--navy)}
+.sb{background:#050c18;border:3px solid #33486b;border-radius:10px;padding:8px 6px 9px;margin:4px 0 16px}
+.sb table{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed;text-align:center}
+.sb th,.sb td{padding:0;font-weight:400}
+.sb .lb{width:30px;color:var(--mute);font-size:12px}
+.sb .sum{width:46px}
+.sb th button{width:100%;min-height:44px;font-size:12.5px;color:var(--mute)}
+.sb th.sum{font-size:12.5px;color:var(--mute)}
+.sb td{font:400 20px/34px var(--fd);background:#101d33;border-radius:4px;font-variant-numeric:tabular-nums}
+.sb td.lb{background:none;font:12px/34px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.sb td.go{background:var(--gold);color:var(--navy)}
+.sb td.sum{font-size:24px;color:var(--gold);background:#16253f}
+.lg{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin:7px 4px 0}.lg i{width:14px;height:14px;border-radius:3px;background:var(--gold)}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:32px}.sb th button,.sb th.sum,.sb .lb,.sb td.lb{font-size:15px}.sb .lb{width:52px}.sb .sum{width:90px}.sb td{font-size:28px;line-height:46px}.sb td.sum{font-size:34px}.sb{padding:10px 12px 12px}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(3,1fr)}}
+.st{background:var(--card);border-radius:12px;overflow:hidden;scroll-margin-top:70px}
+.sh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#213b66;min-height:44px}
+.sh b{font:400 23px/1 var(--fd)}.sh .r{margin-left:auto;font:400 18px/1 var(--fd)}
+.st.go .sh{background:var(--gold);color:var(--navy)}
+.home{background:var(--navy);color:var(--gold);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700}
+.d{padding:11px 10px 12px}.d+.d{border-top:1px solid var(--line)}
+.dh{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+.dn{background:#fff;color:var(--navy);border-radius:6px;padding:2px 9px;font-weight:700;font-size:16px}
+.rk{color:var(--mute);font-size:14px;margin-left:auto}
+.a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.a li{background:var(--slot);border-radius:8px;min-height:46px;padding:4px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.a li .role{margin:0;font-size:12px}
+.a li.done{background:#0d1a30;color:#8fa2c2;font-weight:400}
+.a li.no{background:none;border:1px solid #233a61}
+.spare{color:var(--mute);font-size:14px;margin-top:7px}
+.ban{color:#ffb0b0;font-weight:700}.d .ban{background:#46202b;border-radius:8px;padding:10px;text-align:center;font-size:15px}
+.role{font-weight:700;font-size:13px;margin-left:5px}.dh .role{margin:0}
+.op{color:#ffe066}.ak{color:#ff9a9a}.ac{color:#86e59a}.bb{color:#d2b3ff}
+.box{background:var(--card);border-radius:12px;padding:13px 12px;margin:6px 0 14px}
+.box h2{font:400 20px/1.2 var(--fd);margin:0 0 7px;color:var(--gold)}
+.p{padding:11px 0;border-top:1px solid var(--line)}.p:first-of-type{border-top:0}
+.p .n{font-weight:700;font-size:17px}.p .t{margin-top:2px}
+#kk{display:flex;align-items:center;gap:10px;background:var(--slot);border-radius:10px;padding:8px 8px 8px 12px;margin-bottom:4px;font-size:14px}#kk[hidden]{display:none}#kk span{flex:1}#kk button{background:var(--gold);color:var(--navy);font-weight:700;border-radius:8px;min-height:44px;padding:0 12px;white-space:nowrap}
+.msg{padding:28px 8px;color:var(--mute)}
+</style></head><body><div class="w">
+<div class="top"><div><h1 id="ti">이천의아리아 오더</h1><div class="sub" id="su">불러오는 중</div></div><button id="rf">새로고침</button></div>
+<div id="kk" hidden><span>홈 화면에 추가하려면 사파리로 열어 주세요</span><button>사파리로 열기</button></div>
+<div class="tabs"><button data-t="all" class="on">전체 보기</button><button data-t="ppl">사람별 오더</button></div>
+<div id="m"><div class="msg">오더를 불러오고 있습니다.</div></div></div>
+<script>
+var S=null,T='all';
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var RC={'오프너':'op','에이스 킬러':'ak','에이스':'ac','백투백 히터':'bb'};
+function role(r){return r&&RC[r]?'<span class="role '+RC[r]+'">'+E(r)+'</span>':''}
+function R(n){var x=S.roles[n];return x||''}
+function N(n){return Number(n).toLocaleString('ko-KR')}
+function ban(d){return d.atk.indexOf('금지')>=0}
+function vAll(){
+  var pl={'헤드만':'미점령','보류':'공격금지'};
+  function row(l,k,sum,g){return '<tr><td class="lb">'+l+'</td>'+S.blocks.map(function(b){return '<td'+(g&&b.plan==='점령'?' class="go"':'')+'>'+E(b[k]===''||b[k]==null?0:b[k])+'</td>'}).join('')+'<td class="sum">'+E(sum===''||sum==null?0:sum)+'</td></tr>'}
+  var h='<div class="sb"><table><thead><tr><th class="lb"></th>'+S.blocks.map(function(b,i){return '<th><button data-go="'+i+'">'+E(b.stadium)+'</button></th>'}).join('')+'<th class="sum">합계</th></tr></thead><tbody>'+row('계획','pts',S.plan,1)+row('지금','cur',S.ours)+'</tbody></table><div class="lg"><i></i>점령 노리는 구장</div></div><div class="grid">';
+  S.blocks.forEach(function(b,i){
+    h+='<section class="st'+(b.plan==='점령'?' go':'')+'" id="s'+i+'"><div class="sh"><b>'+E(b.stadium)+'</b>'+(b.home?'<span class="home">홈</span>':'')+'<span class="r">'+E(pl[b.plan]||b.plan)+(b.pts!==''&&b.pts!=null?' '+E(b.pts)+'점':'')+'</span></div>';
+    b.defs.forEach(function(d){
+      var m=d.seq.filter(function(q){return !q.spare}),sp=d.seq.filter(function(q){return q.spare});
+      h+='<div class="d"><div class="dh"><span class="dn">'+E(d.name)+'</span>'+role(d.role)+'<span class="rk">'+(d.club?'클럽 라인업':d.rank?N(d.rank)+'위':'')+'</span></div>';
+      if(ban(d)) h+='<div class="ban">공격 금지 (치지 마세요)</div>';
+      else{
+        h+='<ul class="a">';
+        for(var k=0;k<Math.max(3,m.length);k++){var q=m[k];
+          h+=!q?'<li class="no" aria-hidden="true"></li>':q.who==='공격 성공'?'<li class="done">공격 성공</li>':'<li>'+E(q.who)+role(R(q.who))+'</li>'}
+        h+='</ul>'+(sp.length?'<div class="spare">예비: '+sp.map(function(q){return E(q.who)}).join(', ')+'</div>':'');
+      }
+      h+='</div>';
+    });
+    h+='</section>';
+  });
+  return h+'</div>';
+}
+function vPpl(){
+  var h='',f=[],bn=[];
+  S.blocks.forEach(function(b){b.defs.forEach(function(d){
+    if(ban(d)) bn.push(E(d.name)+' ('+E(b.stadium)+')');
+    var q=d.seq[0]; if(q&&R(q.who)==='오프너') f.push('<div>오프너 첫 공격: <b>'+E(q.who)+'</b> → '+E(d.name)+' ('+E(b.stadium)+')</div>');
+  })});
+  S.kla.forEach(function(k){f.push('<div>클라: <b>'+E(k.who)+'</b> → '+E(k.target)+' ('+E(k.stadium)+') '+E(k.n)+'회</div>')});
+  if(f.length) h+='<div class="box"><h2>오프너·클라가 먼저 칠 상대</h2>'+f.join('')+'<div class="spare" style="margin-top:6px">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요</div></div>';
+  if(bn.length) h+='<div class="box"><h2>공격 금지 (치지 마세요)</h2><div class="ban">'+bn.join('<br>')+'</div></div>';
+  h+='<div class="box"><h2>사람별 오더</h2>'+S.people.map(function(p){
+    var k=S.kla.filter(function(x){return x.who===p.name}).map(function(x){return '<div class="t">클라 '+E(x.target)+' ('+E(x.stadium)+') '+E(x.n)+'회</div>'}).join('');
+    return '<div class="p"><span class="n">'+E(p.name)+'</span>'+role(p.role)+k+p.t.filter(String).map(function(t,i){return '<div class="t">'+(i+1)+'. '+E(t)+'</div>'}).join('')+'</div>'}).join('')+'</div>';
+  if(S.late.length) h+='<div class="box"><h2>후발대</h2>'+S.late.map(function(p){
+    var t=(p.t||[]).filter(String);
+    return '<div class="p"><span class="n">'+E(p.who)+'</span>'+role(R(p.who))+(t.length?t.map(function(x,i){return '<div class="t">'+(i+1)+'. '+E(x)+'</div>'}).join(''):'<div class="t spare">중간 오더 때 정합니다</div>')+'</div>'}).join('')+'</div>';
+  return h;
+}
+function draw(){
+  document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.t===T?'on':''});
+  if(!S) return;
+  document.getElementById('ti').textContent='이천의아리아 VS '+S.club;
+  document.getElementById('su').textContent=S.date+' · '+S.now+' 기준';
+  document.getElementById('m').innerHTML=S.blocks.length&&S.club?(T==='all'?vAll():vPpl()):'<div class="msg">아직 올라온 오더가 없습니다.</div>';
+}
+var API='https://script.google.com/macros/s/AKfycbxEpefSYjrLoOJGzS62XuLvXqi_M9bv-rKP7gXRQTe7M4FWq8rcJr1TyhWlO8-u0aUY0Q/exec',K=new URLSearchParams(location.search).get('k')||'',busy=false,last=0;
+function say(t){document.getElementById('m').innerHTML='<div class="msg">'+t+'</div>'}
+function load(n){
+  n=typeof n==='number'?n:0;
+  if(!K){document.getElementById('su').textContent='';say('단톡에 올라온 링크로 열어 주세요.');return}
+  if(busy&&!n) return; busy=true;
+  var b=document.getElementById('rf');b.disabled=true;b.textContent='불러오는 중';
+  var end=function(){busy=false;b.disabled=false;b.textContent='새로고침'};
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);
+  fetch(API+'?k='+encodeURIComponent(K),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
+    clearTimeout(t);end();last=Date.now();
+    if(s.err){S=null;document.getElementById('ti').textContent='이천의아리아 오더';document.getElementById('su').textContent='';say('링크가 바뀌었습니다. 단톡에 새로 올라온 링크로 열어 주세요.');return}
+    S=s;draw();
+  }).catch(function(){
+    clearTimeout(t);
+    if(n<3){setTimeout(function(){load(n+1)},[2000,4000,8000][n]);return}
+    end();
+    if(!S) say('오더를 불러오지 못했습니다. 잠시 뒤 새로고침을 눌러 주세요.');
+    else document.getElementById('su').textContent='새로 불러오지 못했습니다. 아래는 '+S.now+' 오더입니다.';
+  });
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&Date.now()-last>30000)load()});
+if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');kb.hidden=false;kb.querySelector('button').onclick=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){T=b.dataset.t;draw();window.scrollTo(0,0)}});
+document.getElementById('m').onclick=function(e){var g=e.target.closest('[data-go]');if(g)document.getElementById('s'+g.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.getElementById('rf').onclick=function(){load()}; load();
+</script></body></html>
