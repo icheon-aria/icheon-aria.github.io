@@ -142,18 +142,18 @@ h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere
 .op{color:#f0dc8a}
 .g .map{height:520px;margin-top:10px}@media(min-width:560px){.g .map{height:600px;margin-top:26px}}
 .mid0{position:absolute;left:34.5%;width:31%;top:38%;text-align:center;font-size:14px;color:var(--mute);line-height:1.5}.mid0 b{display:block;font:400 18px/1.35 var(--fd);color:#fff;margin:0 0 12px}
-.g .c3 .me,.a li.me{box-shadow:inset 0 0 0 2px #b4c6ff}
+.g .c3 .me,.a li.me{background:#e8853d;color:#1c0e04}.g .c3 .me em,.g .c3 .me .role,.a li.me .role,.g .mine .hit small{color:#1c0e04}
 .wh h1{font:400 60px/1 "Black Han Sans",var(--fd);margin:26px 4px 12px}.wh p{margin:0 4px 20px;color:var(--mute);font-size:15px}
 .wh .nl{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin:0 4px;max-width:560px}.wh .nl button{text-align:left;border-top:1px solid var(--line);min-height:52px;font-weight:700;font-size:18px;overflow-wrap:anywhere}
 .lk{color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:44px;padding:0 4px}.wh .lk{margin-top:16px}
-.g .r.mine{background:#1d2a4a;padding:14px 12px 14px;margin:6px 0 14px}.g .mine .nm{font:400 27px/1.1 var(--fd)}.g .mine .c3 div{min-height:72px;font-size:16px}.g .mine .kl{font-size:16px;margin:0 0 10px;color:#fff}.g .mine .hit{background:#2f55c8}
+.g .r.mine{background:#2b1d13;box-shadow:inset 0 0 0 2px #e8853d;padding:14px 12px 14px;margin:6px 0 14px}.g .mine .nm{font:400 27px/1.1 var(--fd)}.g .mine .c3 div{min-height:72px;font-size:16px}.g .mine .kl{font-size:16px;margin:0 0 10px;color:#fff}.g .mine .hit{background:#e8853d;color:#1c0e04}
 .wd{display:block;background:#e8853d;color:#1c0e04;border-radius:5px;font-size:13.5px;font-weight:800;line-height:1.2;padding:4px 3px;margin-top:4px;letter-spacing:-.5px;white-space:nowrap}.wds{margin:0 2px 1px}.mid0 .wd{display:inline-block;padding:4px 10px;margin:0 0 5px}
 .kw{background:#ffb0b0;color:#3d0d14}.sw{background:none;color:#fff;box-shadow:inset 0 0 0 1px #dbe4fb}
 .g .map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;height:auto!important;align-items:start}.g .map button{position:relative;width:auto;transform:none}
 .g .map .ln{position:absolute;left:16.6%;right:16.6%;top:44px;bottom:70px;border:2px solid var(--line);border-bottom:0}.g .mid0{position:relative;grid-area:2/2/5/3;left:0;top:0;width:auto;padding-top:34px}
 .map .wd{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}.map .wd.lw{font-size:12px;letter-spacing:-.8px}.g .map .tg{padding:6px 3px}.wds{margin:0}
-.g .d.my{background:#1d2a4a;box-shadow:inset 0 0 0 2px #b4c6ff}.tg2{display:flex;gap:6px;margin-bottom:9px}.tg2 .wd{margin:0;padding:5px 11px;font-size:14.5px}.g .d.my .nm{font-size:20px}.g .d.my .me{background:#2f55c8}
-.sb td.go,.st.go .sh,.sb .lg i,.g .map .go .tg,.g .pl.go .in,.wd.ow{background:#6b45bd;color:#fff}.g .map .go .tg{border-color:#8a68d6}
+.g .d.my{background:#2b1d13;box-shadow:inset 0 0 0 2px #e8853d}.tg2{display:flex;gap:6px;margin-bottom:9px}.tg2 .wd{margin:0;padding:5px 11px;font-size:14.5px}.g .d.my .nm{font-size:20px}.g .d.my .hit:not(.me){background:#4a3a2f}
+.sb td.go,.st.go .sh,.sb .lg i,.g .map .go .tg,.g .pl.go .in,.wd.ow{background:#1f7a55;color:#fff}.g .map .go .tg{border-color:#3f9d76}
 .g .map .tg{min-height:56px;display:flex;flex-direction:column;justify-content:center}.g .map .go .s{font-weight:800;font-size:14px}.g .mid0{padding-top:24px}.g .mid0 .wd{margin:12px 0 4px}
 body.who #hd,body.who .bar,body.who .tabs{display:none}
 </style></head><body><div class="w">
@@ -208,7 +208,7 @@ var XY={'고척':'1/1','잠실':'1/2','수원':'1/3','인천':'2/1','대구':'2/
 var CK='<svg viewBox="0 0 26 22" aria-hidden="true"><path d="M3 11l7 7L23 4" fill="none" stroke="#6fb98a" stroke-width="3.500"/></svg>';
 function pts(d){return d.club?[3,2,1]:d.role==='에이스'?[6,4,2]:[5,3,2]}
 function left(b){return b.defs.reduce(function(a,d){return a+(d.atk.indexOf('금지')>=0?0:d.atk.filter(function(x){return x&&x!=='공격 성공'}).length)},0)}
-function ic(g){var c=g?'#b9a0ff':'#4c5f88';return '<svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="38" rx="55" ry="28" fill="#1b2540" stroke="'+c+'" stroke-width="3"/><ellipse cx="60" cy="38" rx="42" ry="20" fill="#0e1526"/><path d="M60 57L27 35Q60 11 93 35Z" fill="#31497c"/><path d="M60 55L46 45L60 36L74 45Z" fill="#8d7863"/></svg>'}
+function ic(g){var c=g?'#6fd0a4':'#4c5f88';return '<svg class="ic" viewBox="0 0 120 70" aria-hidden="true"><ellipse cx="60" cy="38" rx="55" ry="28" fill="#1b2540" stroke="'+c+'" stroke-width="3"/><ellipse cx="60" cy="38" rx="42" ry="20" fill="#0e1526"/><path d="M60 57L27 35Q60 11 93 35Z" fill="#31497c"/><path d="M60 55L46 45L60 36L74 45Z" fill="#8d7863"/></svg>'}
 function AR(l){return '<svg viewBox="0 0 30 28" aria-hidden="true"><path d="'+(l?'M20 3L9 14L20 25':'M10 3L21 14L10 25')+'" fill="none" stroke="currentColor" stroke-width="4"/></svg>'}
 function mk(n){ // 이 구장에서 내가 맡은 상대: 이름 -> 클라/공격/예비
   var o={};if(!ME) return o;
