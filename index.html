@@ -161,7 +161,7 @@ body:not(.who) #how{display:none}.hw{background:var(--card);border-radius:10px;m
 #q{width:32px;height:32px;border-radius:8px;background:var(--slot);font-weight:800;font-size:15px;flex:none}#rf{min-height:32px;height:32px;border-radius:8px;padding:0 10px;font-size:13px}.bar{min-height:44px;gap:8px}#q,#rf{position:relative}#q::after,#rf::after{content:"";position:absolute;inset:-6px -3px}#nm{font-size:13px}#q[hidden]{display:none}
 #rb{height:32px;border-radius:8px;background:var(--slot);font-weight:700;font-size:13px;padding:0 10px;flex:none;position:relative;white-space:nowrap}#rb::after{content:"";position:absolute;inset:-6px 0}#rb[hidden]{display:none}#rl p{margin:0 0 8px;font-size:15px;color:var(--mute)}#rl p b{color:var(--ink)}#rl textarea{width:100%;box-sizing:border-box;min-height:96px;font-family:inherit;font-size:16px;line-height:1.45;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}#rl textarea:focus-visible{outline:2px solid #fff}#rl .go{width:100%;min-height:48px;border-radius:10px;background:#2f55c8;color:#fff;font-weight:700;margin-top:8px}#rl .go:disabled{opacity:.55}#rl .er{min-height:22px;margin:6px 2px;font-size:14px;color:#ffc46b}#rl h3{font-size:15px;margin:12px 2px 4px}#rl .q1{border-top:1px solid var(--line);padding:10px 2px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}#rl .q1 small{display:flex;gap:8px;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:4px;white-space:normal}#rl .q1 small b{color:#ffd9a8;text-align:right;flex:none;max-width:55%}.bar .lk{white-space:nowrap}
 #hp{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 28px));max-height:80vh;padding:14px;overflow:auto}#hp::backdrop{background:rgba(0,0,0,.65)}
-.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.ht b{font:400 22px/1 var(--fd)}.ht button{background:var(--slot);border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}
+.ht{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.ht b{font:400 22px/1 var(--fd)}.ht b:focus{outline:none}.ht button{background:var(--slot);border-radius:8px;min-height:44px;padding:0 16px;font-weight:600}
 .n-op{color:#f5d565}.n-ak{color:#ff8f8f}.n-ac{color:#7ee59a}.n-bb{color:#c9a6ff}
 .dn.n-op{background:#f5d565}.dn.n-ak{background:#ff9c9c}.dn.n-ac{background:#8ae8a4}.dn.n-bb{background:#d0b2ff}.dn[class*=n-]{color:#0e1526}
 .g .mine .hit .tn{background:#1c0e04;border-radius:5px;padding:3px 5px;font-size:13.5px;letter-spacing:-.6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -173,7 +173,7 @@ body.who #hd,body.who .bar,body.who .tabs{display:none}
 <div id="nw" hidden><span>오더가 새로 바뀌었습니다</span><button>확인</button></div>
 <div class="tabs"><button data-t="map" class="on">구장</button><button data-t="all">전체 보기</button><button data-t="ppl">참여 현황</button><button data-t="req">요청</button></div>
 <div id="m"><div class="msg">오더를 불러오고 있습니다.</div></div></div>
-<dialog id="hp"><div class="ht"><b>도움말</b><button>닫기</button></div><div id="hl"></div></dialog>
+<dialog id="hp"><div class="ht"><b tabindex="-1" autofocus>도움말</b><button>닫기</button></div><div id="hl"></div></dialog>
 <script>
 var S=null,T='map',I=-1,ME='',SKIP=false;try{ME=localStorage.getItem('ia_name')||''}catch(e){}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -298,7 +298,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='0cf0ab25a8',vb=false;
+var VER='b9a7ee0305',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -341,7 +341,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&
   h.hidden=!K||!!navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   document.getElementById('hl').innerHTML=HELP.map(function(x){return '<details class="hw"'+(HELP.length===1?' open':'')+'><summary>'+x[0]+'</summary><div>'+x[1]+'</div></details>'}).join('');
   var q=document.getElementById('q');q.hidden=!K;
-  q.onclick=function(){if(d.showModal)d.showModal();else d.setAttribute('open','')};
+  q.onclick=function(){if(d.showModal)d.showModal();else d.setAttribute('open','');var t=d.querySelector('.ht b');if(t)t.focus()};
   function cl(){if(d.close)d.close();else d.removeAttribute('open')}
   d.querySelector('.ht button').onclick=cl;d.onclick=function(e){if(e.target===d)cl()};
 })();
@@ -365,9 +365,9 @@ var REQ,RK;(function(){
   REQ=function(){L=document.getElementById('rl');
     if(!ME){L.innerHTML='<p>누가 보낸 요청인지 알 수 있게 이름을 먼저 골라 주세요.</p><button class="go">이름 고르기</button>';L.querySelector('.go').onclick=function(){SKIP=false;T='map';draw();window.scrollTo(0,0)};return}
     if(kind<0){
-      L.innerHTML='<div class="kd">'+KD.map(function(k,n){var no=n===0&&!today()&&!DM;return '<button data-k="'+n+'"'+(no?' disabled':'')+'><i>'+(n+1)+'</i><span><b>'+k[0]+'</b><small>'+(no?'오더가 올라오면 쓸 수 있습니다':k[1])+'</small></span></button>'}).join('')+'</div><div class="ls"></div>';
+      L.innerHTML='<div class="kd">'+KD.map(function(k,n){var no=n===0&&!today();return '<button data-k="'+n+'"'+(no?' disabled':'')+'><i>'+(n+1)+'</i><span><b>'+k[0]+'</b><small>'+(no?'오더가 올라오면 쓸 수 있습니다':k[1])+'</small></span></button>'}).join('')+'</div><div class="ls"></div>';
       L.querySelectorAll('.kd button').forEach(function(b){b.onclick=function(){kind=+b.dataset.k;keep='';REQ();window.scrollTo(0,0)}});
-      list=DM?[]:null;rows();if(!DM){var n=++seq;post({t:'my'}).then(function(r){if(n===seq&&list===null){list=r.ok?r.list:'x';rows()}}).catch(function(){if(n===seq&&list===null){list='x';rows()}})}
+      list=null;rows();{var n=++seq;post({t:'my'}).then(function(r){if(n===seq&&list===null){list=r.ok?r.list:'x';rows()}}).catch(function(){if(n===seq&&list===null){list='x';rows()}})}
       return}
     var k=KD[kind];
     L.innerHTML='<button class="bk">뒤로</button><h2>'+k[0]+'</h2><p><b>'+E(ME)+'</b> 이름으로 보냅니다.</p><textarea maxlength="300" aria-label="'+k[0]+'" placeholder="'+k[2]+'"></textarea><button class="go">보내기</button><div class="er" role="status"></div>';
