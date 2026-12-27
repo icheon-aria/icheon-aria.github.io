@@ -321,7 +321,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='20bac94078',vb=false;
+var VER='829d36118f',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -381,7 +381,7 @@ var REQ,RK;(function(){
   function post(b){b.own=own();b.k=K;b.p=TK;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r.err==='pw')pwd();return r}).finally(function(){clearTimeout(t)})}
   function er(t){var e=L.querySelector('.er');if(e)e.textContent=t||''}
   // 요청 종류: 번호 순서대로 [이름, 언제 쓰는지, 쓰는 칸 예시]
-  var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1,ty=0;RK=function(){kind=-1};window.WR=function(){return wait||Date.now()-Math.max(ty,NT)<10000};
+  var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1,ty=0;RK=function(){kind=-1};window.KN=function(){return T==='req'&&!!ME&&kind>=0};window.WR=function(){return wait||Date.now()-Math.max(ty,NT)<10000};
   window.SV=function(){try{if(kind>=0)sessionStorage.setItem('ia_d',JSON.stringify([kind,keep]))}catch(e){}};
   try{var sd=JSON.parse(sessionStorage.getItem('ia_d')||'null');sessionStorage.removeItem('ia_d');if(sd&&KD[sd[0]]){kind=sd[0];keep=String(sd[1]||'');T='req'}}catch(e){}
   function rows(){var e=L.querySelector('.ls');if(!e)return;e.innerHTML='<h3>내가 보낸 요청</h3>'+(list===null?'<p>불러오는 중</p>':list==='x'?'<p>불러오지 못했습니다. 다시 눌러 주세요.</p>':!list.length?'<p>아직 없습니다.</p>':list.map(function(r){var q=r[4]==='질문 사항';return '<div class="q1"><small><span>'+E(r[4]||'오더 수정 요청하기')+'</span><span>'+E(r[0].slice(5))+'</span></small>'+E(r[2])+(q&&r[3]?'<div class="an"><b>답변</b> '+E(r[3])+'</div>':'<div class="as">'+E(r[3]||(q?'답변 전':'확인 전'))+'</div>')+'</div>'}).join(''))}
@@ -404,7 +404,7 @@ var REQ,RK;(function(){
 })();
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.t==='req'){var o=document.getElementById('rl');if(o)o.remove();if(window.RK)RK()}T=b.dataset.t;I=-1;draw();window.scrollTo(0,0)}});
 function go(n){var z=OR().length;I=(I+n+z)%z;draw();window.scrollTo(0,0)}
-document.getElementById('nm').onclick=function(){ME='';SKIP=false;draw();window.scrollTo(0,0)};
+document.getElementById('nm').onclick=function(){RN=ME;ME='';SKIP=false;draw();window.scrollTo(0,0)};
 document.getElementById('m').onclick=function(e){
   var g=e.target.closest('[data-go]');if(g){document.getElementById('s'+g.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   var b=e.target.closest('.g button');if(!b)return;
@@ -412,5 +412,20 @@ document.getElementById('m').onclick=function(e){
   I=b.dataset.i?+b.dataset.i:-1;draw();window.scrollTo(0,0)};
 var X=null;document.addEventListener('touchstart',function(e){var q=e.touches[0];X=e.touches.length===1&&q.clientX>24&&q.clientX<innerWidth-24?[q.clientX,q.clientY]:null},{passive:true});
 document.addEventListener('touchend',function(e){if(!S||T!=='map'||I<0||!X)return;var q=e.changedTouches[0],dx=q.clientX-X[0],dy=q.clientY-X[1];X=null;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?1:-1)},{passive:true});
+// 뒤로가기: 구장·다른 메뉴 안에서 누르면 앱을 나가지 않고 한 단계 앞 화면으로
+var RN='',HD=(history.state&&history.state.d)||0,HP=false,HB=document.getElementById('hp');
+function dp(){var c=document.body.classList;if(c.contains('pwd')||!S)return -1;var n=c.contains('who')?(RN?1:0):(T!=='map'||I>=0?1:0)+(window.KN&&KN()?1:0);return n+(HB.open?1:0)}
+function hs(){if(HP)return;var n=dp();if(n<0)n=0;if(n<HD){HP=true;history.go(n-HD);HD=n}else while(HD<n)history.pushState({d:++HD},'')}
+function up(){ // 한 단계 앞으로
+  if(HB.open){if(HB.close)HB.close();else HB.removeAttribute('open')}
+  else if(window.KN&&KN()){RK();REQ()}
+  else if(document.body.classList.contains('who')){ME=RN;RN='';draw()}
+  else{T='map';I=-1;draw()}
+  window.scrollTo(0,0)}
+window.addEventListener('popstate',function(e){
+  var n=(e.state&&e.state.d)||0;HD=n;if(HP){HP=false;hs();return}
+  HP=true;for(var i=0;i<4&&dp()>n;i++)up();HP=false;hs()});
+var D0=draw,R0=REQ,P0=pwd;draw=function(){D0();if(ME)RN='';hs()};REQ=function(){R0();hs()};pwd=function(){P0();hs()};
+HB.addEventListener('close',hs);var Q0=document.getElementById('q').onclick;document.getElementById('q').onclick=function(){Q0();hs()};
 document.getElementById('rf').onclick=function(){load();ver()}; load();
 </script></body></html>
