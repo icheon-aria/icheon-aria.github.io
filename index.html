@@ -321,7 +321,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='829d36118f',vb=false;
+var VER='5d7a5ae05b',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -385,6 +385,10 @@ var REQ,RK;(function(){
   window.SV=function(){try{if(kind>=0)sessionStorage.setItem('ia_d',JSON.stringify([kind,keep]))}catch(e){}};
   try{var sd=JSON.parse(sessionStorage.getItem('ia_d')||'null');sessionStorage.removeItem('ia_d');if(sd&&KD[sd[0]]){kind=sd[0];keep=String(sd[1]||'');T='req'}}catch(e){}
   function rows(){var e=L.querySelector('.ls');if(!e)return;e.innerHTML='<h3>내가 보낸 요청</h3>'+(list===null?'<p>불러오는 중</p>':list==='x'?'<p>불러오지 못했습니다. 다시 눌러 주세요.</p>':!list.length?'<p>아직 없습니다.</p>':list.map(function(r){var q=r[4]==='질문 사항';return '<div class="q1"><small><span>'+E(r[4]||'오더 수정 요청하기')+'</span><span>'+E(r[0].slice(5))+'</span></small>'+E(r[2])+(q&&r[3]?'<div class="an"><b>답변</b> '+E(r[3])+'</div>':'<div class="as">'+E(r[3]||(q?'답변 전':'확인 전'))+'</div>')+'</div>'}).join(''))}
+  // 요청 목록을 켜 둔 동안 답이 왔는지 조용히 다시 읽음 (글 쓰는 화면에서는 안 함)
+  var rt=0;window.RL=function(f){if(document.hidden||T!=='req'||!ME||kind>=0||wait||!L||!L.querySelector('.ls')||(!f&&Date.now()-rt<10000))return;rt=Date.now();
+    var n=++seq;post({t:'my'}).then(function(r){if(n!==seq||!r.ok||kind>=0)return;if(JSON.stringify(r.list)!==JSON.stringify(list)){list=r.list;rows()}}).catch(function(){if(n===seq&&list===null){list='x';rows()}})};
+  setInterval(function(){RL()},60000);document.addEventListener('visibilitychange',function(){RL()});
   // 오더 수정은 그날 오더가 올라와 있을 때만, 나머지는 언제든지
   function today(){return !!(S&&S.club&&String(S.date)>=new Date(Date.now()+324e5).toISOString().slice(0,10))}
   REQ=function(){L=document.getElementById('rl');
@@ -427,5 +431,5 @@ window.addEventListener('popstate',function(e){
   HP=true;for(var i=0;i<4&&dp()>n;i++)up();HP=false;hs()});
 var D0=draw,R0=REQ,P0=pwd;draw=function(){D0();if(ME)RN='';hs()};REQ=function(){R0();hs()};pwd=function(){P0();hs()};
 HB.addEventListener('close',hs);var Q0=document.getElementById('q').onclick;document.getElementById('q').onclick=function(){Q0();hs()};
-document.getElementById('rf').onclick=function(){load();ver()}; load();
+document.getElementById('rf').onclick=function(){load();ver();RL(1)}; load();
 </script></body></html>
