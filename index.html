@@ -166,7 +166,7 @@ body:not(.who) #how{display:none}.hw{background:var(--card);border-radius:10px;m
 .dn.n-op{background:#f5d565}.dn.n-ak{background:#ff9c9c}.dn.n-ac{background:#8ae8a4}.dn.n-bb{background:#d0b2ff}.dn[class*=n-]{color:#0e1526}
 .g .mine .hit .tn{background:#1c0e04;border-radius:5px;padding:3px 5px;font-size:13.5px;letter-spacing:-.6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 body.who #hd,body.who .bar,body.who .tabs{display:none}
-</style></head><body><div class="w">
+.pw{position:relative}.pw input{padding-right:76px}.nf .pw .ey{position:absolute;right:6px;top:6px;width:60px;height:44px;margin:0;background:none;color:#b9c6e8;font-size:15px;font-weight:600}.nf button:disabled{opacity:.6}body.pwd #how{display:none}</style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="q" aria-label="도움말" hidden>?</button><button id="rf">새로고침</button></div>
 <div id="kk" hidden><span>홈 화면에 추가하려면 사파리로 열어 주세요</span><button>사파리로 열기</button></div>
 <details id="how" class="hw" hidden><summary>바탕화면에 추가하는 법</summary><div></div></details>
@@ -273,14 +273,29 @@ function mine(){
 function who(){return '<div class="wh"><h1>WHO IS?</h1><p>게임 닉네임을 써 주세요.<br>한 번만 쓰면 다음부터 내 오더가 바로 나옵니다.<br>오더를 확인한 시간이 기록됩니다.</p><form class="nf" novalidate><input id="ni" type="text" maxlength="30" aria-label="게임 닉네임" placeholder="게임 닉네임" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button>들어가기</button><div class="er" role="alert"></div></form></div>'}
 // 대문자·소문자와 띄어쓰기는 안 가림. 명단에 있는 이름만 들어감
 function nk(x){return String(x).normalize('NFC').replace(/\s+/g,'').toLowerCase()}
-document.addEventListener('input',function(e){if(e.target.id==='ni'){NT=Date.now();document.querySelector('.nf .er').textContent=''}});
+document.addEventListener('input',function(e){if(e.target.id==='ni'||e.target.id==='np'){NT=Date.now();document.querySelector('.nf .er').textContent=''}});
 document.addEventListener('submit',function(e){
-  if(!e.target.classList.contains('nf'))return;e.preventDefault();
+  if(!e.target.classList.contains('nf'))return;e.preventDefault();if(e.target.classList.contains('pf')){pwgo();return}
   var a=document.getElementById('ni'),v=nk(a.value),n=v&&S.names.filter(function(x){return nk(x)===v})[0];
   if(!n){document.querySelector('.nf .er').textContent=v?'명단에 없는 이름입니다. 게임 닉네임을 그대로 써 주세요.':'이름을 써 주세요.';a.focus();return}
   a.blur();ME=n;LG=0;NT=0;try{localStorage.setItem('ia_name',ME)}catch(x){}T='map';I=-1;draw();log();window.scrollTo(0,0)});
-var LG=0,NT=0;
-function log(){if(!ME||Date.now()-LG<60000)return;LG=Date.now();try{fetch(API,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify({k:K,who:ME,s:DM?1:0})}).catch(function(){LG=0})}catch(e){LG=0}}
+var LG=0,NT=0,TK='';try{TK=localStorage.getItem('ia_pw')||''}catch(e){}
+// 비밀번호 화면: 맞으면 받은 확인값만 폰에 저장하고 다시 안 물음
+function pwd(){
+  var ch=!!TK;S=null;TK='';try{localStorage.removeItem('ia_pw')}catch(e){}
+  document.body.className='who pwd';document.getElementById('nw').hidden=true;if(document.getElementById('np'))return;
+  document.getElementById('m').innerHTML='<div class="wh"><h1>비밀번호</h1><p>'+(ch?'비밀번호가 바뀌었습니다.<br>새 비밀번호를 한 번만 써 주세요.':'이아 팀원만 볼 수 있습니다.<br>한 번만 쓰면 다시 묻지 않습니다.')+'</p><form class="nf pf" novalidate><div class="pw"><input id="np" type="password" maxlength="40" aria-label="비밀번호" placeholder="비밀번호" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button type="button" class="ey">보기</button></div><button class="ok1">확인</button><div class="er" role="alert"></div></form></div>';
+  document.querySelector('.ey').onclick=function(){var a=document.getElementById('np'),h=a.type==='password';a.type=h?'text':'password';this.textContent=h?'가리기':'보기';a.focus()};
+  window.scrollTo(0,0)}
+function pwgo(){
+  var a=document.getElementById('np'),b=document.querySelector('.ok1'),e=document.querySelector('.pf .er'),v=a.value.trim();if(b.disabled)return;
+  if(!v){e.textContent='비밀번호를 써 주세요.';a.focus();return}
+  b.disabled=true;b.textContent='확인 중';e.textContent='';var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);
+  fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify({k:K,t:'pw',w:v})}).then(function(r){return r.json()}).then(function(r){
+    if(r.ok&&r.p){a.blur();TK=r.p;NT=0;try{localStorage.setItem('ia_pw',TK)}catch(x){}b.textContent='들어가는 중';load(0,1);return}
+    b.disabled=false;b.textContent='확인';e.textContent=r.err==='wait'?'여러 번 틀려서 잠시 막혔습니다. 10분 뒤에 다시 써 주세요.':'비밀번호가 맞지 않습니다. 다시 써 주세요.';a.focus();
+  }).catch(function(){b.disabled=false;b.textContent='확인';e.textContent='확인하지 못했습니다. 다시 눌러 주세요.'}).then(function(){clearTimeout(t)})}
+function log(){if(!ME||Date.now()-LG<60000)return;LG=Date.now();try{fetch(API,{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify({k:K,p:TK,who:ME,s:DM?1:0})}).catch(function(){LG=0})}catch(e){LG=0}}
 function draw(){
   if(S&&S.names&&S.names.length){if(ME&&S.names.indexOf(ME)<0)ME='';var w=!ME;document.body.className=w?'who':'';document.getElementById('nm').hidden=w;document.getElementById('nm').textContent=ME?'이름 바꾸기':'이름 쓰기';if(w){if(!document.getElementById('ni'))document.getElementById('m').innerHTML=who();return}}
   document.querySelectorAll('.tabs button').forEach(function(b){b.className=b.dataset.t===T?'on':''});
@@ -297,8 +312,8 @@ function sig(s){return JSON.stringify([s.club,s.date,s.plan,s.kla,s.late,s.peopl
 function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
   if(document.hidden||busy||!K||!S) return; busy=true;
   var c=new AbortController(),t=setTimeout(function(){c.abort()},30000);
-  fetch(API+'?k='+encodeURIComponent(K)+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
-    clearTimeout(t);busy=false;last=Date.now();if(s.err||!s.blocks) return; if(DM)smp(s);
+  fetch(API+'?k='+encodeURIComponent(K)+'&p='+TK+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
+    clearTimeout(t);busy=false;last=Date.now();if(s.err==='pw'){pwd();return}if(s.err||!s.blocks) return; if(DM)smp(s);
     var ch=sig(s)!==sig(S),y=scrollY;S=s;
     if(document.body.className!=='who'||ch){draw();window.scrollTo(0,y)}
     if(ch){document.getElementById('nw').hidden=false;LG=0;log()}
@@ -306,7 +321,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='2b36346950',vb=false;
+var VER='20bac94078',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -318,15 +333,16 @@ setInterval(ver,60000);setTimeout(ver,1500);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});
 window.addEventListener('pageshow',function(e){if(e.persisted)ver()});
 document.querySelector('#nw button').onclick=function(){document.getElementById('nw').hidden=true};
-function load(n){
+function load(n,f){
   n=typeof n==='number'?n:0;
   if(!K){document.getElementById('su').textContent='';say('단톡에 올라온 링크로 열어 주세요.');return}
-  if(busy&&!n) return; busy=true;
+  if(busy&&!n&&!f) return; busy=true;
   var b=document.getElementById('rf');b.disabled=true;b.textContent='불러오는 중';
   var end=function(){busy=false;b.disabled=false;b.textContent='새로고침'};
   var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);
-  fetch(API+'?k='+encodeURIComponent(K)+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
+  fetch(API+'?k='+encodeURIComponent(K)+'&p='+TK+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
     clearTimeout(t);end();last=Date.now();
+    if(s.err==='pw'){pwd();return}
     if(s.err){S=null;document.getElementById('hd').innerHTML='<h1>이천의아리아 오더</h1>';document.getElementById('hd').hidden=false;document.getElementById('su').textContent='';say('링크가 바뀌었습니다. 단톡에 새로 올라온 링크로 열어 주세요.');return}
     if(DM)smp(s);if(S&&S.blocks&&sig(s)!==sig(S)){document.getElementById('nw').hidden=false;LG=0}S=s;draw();log();
   }).catch(function(){
@@ -362,7 +378,7 @@ var REQ,RK;(function(){
   var MSG={demo:'TEST에서는 요청이 저장되지 않습니다.',fast:'방금 보냈습니다. 15초 뒤에 다시 보내 주세요.',many:'하루에 30개까지만 보낼 수 있습니다.',noorder:'오더가 올라오면 보낼 수 있습니다.',long:'300자까지만 쓸 수 있습니다.',empty:'내용을 써 주세요.',name:'이름을 다시 써 주세요.',busy:'잠시 뒤 다시 눌러 주세요.'};
   // 이 휴대폰에서 보낸 요청만 적어 둠: 이름을 바꿔도 남의 요청은 안 보임
   function own(x){var a=[];try{a=JSON.parse(localStorage.getItem('ia_req')||'[]');if(!Array.isArray(a))a=[];if(x){a=a.filter(function(y){return y[0]!==x[0]||y[1]!==x[1]});a.unshift(x);a=a.slice(0,40);localStorage.setItem('ia_req',JSON.stringify(a))}}catch(e){}return a}
-  function post(b){b.own=own();b.k=K;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
+  function post(b){b.own=own();b.k=K;b.p=TK;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).then(function(r){if(r.err==='pw')pwd();return r}).finally(function(){clearTimeout(t)})}
   function er(t){var e=L.querySelector('.er');if(e)e.textContent=t||''}
   // 요청 종류: 번호 순서대로 [이름, 언제 쓰는지, 쓰는 칸 예시]
   var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1,ty=0;RK=function(){kind=-1};window.WR=function(){return wait||Date.now()-Math.max(ty,NT)<10000};
