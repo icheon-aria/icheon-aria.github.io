@@ -298,7 +298,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='d87c9508bd',vb=false;
+var VER='c66af8be03',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -333,7 +333,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&
 (function(){
   var u=navigator.userAgent,kt=/KAKAOTALK/i.test(u),A=/Android/i.test(u),P=/iPhone|iPad|iPod/i.test(u);
   var ip='<li>카톡에서 열었으면 맨 위 <b>사파리로 열기</b>를 먼저 누릅니다</li><li>사파리에서 <b>공유</b> 버튼을 누릅니다. 안 보이면 주소창 옆 <b>점 세 개</b>를 먼저 누르세요</li><li>아래로 내려 <b>홈 화면에 추가</b>를 누릅니다</li><li><b>추가</b>를 누르면 끝입니다</li>',
-      an='<li>카톡에서 열었으면 맨 위 <b>크롬으로 열기</b>를 먼저 누릅니다</li><li>크롬 오른쪽 위 <b>점 세 개</b>를 누릅니다</li><li><b>홈 화면에 추가</b>를 누릅니다</li><li><b>추가</b> 또는 <b>설치</b>를 누르면 끝입니다</li>';
+      an='<li>카톡에서 열었으면 맨 위 <b>기본 브라우저로 열기</b>를 먼저 누릅니다</li><li>삼성 인터넷 오른쪽 아래 <b>줄 세 개</b>를 누릅니다. 크롬을 쓰면 오른쪽 위 <b>점 세 개</b>, 그다음 <b>홈 화면에 추가</b>를 누르세요</li><li><b>현재 페이지 추가</b>에서 <b>홈 화면</b>을 고릅니다</li><li><b>추가</b>를 누르면 끝입니다</li>';
   // 도움말 목록: 질문을 더 넣으려면 여기에 ['질문','답'] 을 추가
   var HELP=[['바탕화면에 추가하는 법',A?'<h3>안드로이드</h3><ol>'+an+'</ol><h3>아이폰</h3><ol>'+ip+'</ol>':'<h3>아이폰</h3><ol>'+ip+'</ol><h3>안드로이드</h3><ol>'+an+'</ol>']];
   var h=document.getElementById('how'),d=document.getElementById('hp');
@@ -346,11 +346,8 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&K&&
   d.querySelector('.ht button').onclick=cl;d.onclick=function(e){if(e.target===d)cl()};
 })();
 if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');AD=/Android/i.test(navigator.userAgent),ext=function(){location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
-  if(AD){kb.querySelector('span').textContent='홈 화면에 추가하려면 크롬으로 열어 주세요';kb.querySelector('button').textContent='크롬으로 열기'}
-  kb.hidden=false;kb.querySelector('button').onclick=function(){
-    if(!AD) return ext();
-    setTimeout(function(){if(!document.hidden)ext()},1500); // 크롬이 없으면 기본 브라우저로
-    location.href='intent://'+location.href.replace(/^https?:\/\//,'').replace(/#.*$/,'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
+  if(AD){kb.querySelector('span').textContent='홈 화면에 추가하려면 기본 브라우저로 열어 주세요';kb.querySelector('button').textContent='기본 브라우저로 열기'}
+  kb.hidden=false;kb.querySelector('button').onclick=ext}
 // 요청: 보내기 + 내가 보낸 요청만 보기
 var REQ,RK;(function(){
   var L,list=null,keep='',wait=false,seq=0;
