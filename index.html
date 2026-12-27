@@ -298,7 +298,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='c66af8be03',vb=false;
+var VER='3a2e5b636c',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -352,7 +352,9 @@ if(/KAKAOTALK/i.test(navigator.userAgent)){var kb=document.getElementById('kk');
 var REQ,RK;(function(){
   var L,list=null,keep='',wait=false,seq=0;
   var MSG={demo:'TEST에서는 요청이 저장되지 않습니다.',fast:'방금 보냈습니다. 15초 뒤에 다시 보내 주세요.',many:'하루에 30개까지만 보낼 수 있습니다.',noorder:'오더가 올라오면 보낼 수 있습니다.',long:'300자까지만 쓸 수 있습니다.',empty:'내용을 써 주세요.',name:'이름을 다시 골라 주세요.',busy:'잠시 뒤 다시 눌러 주세요.'};
-  function post(b){b.k=K;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
+  // 이 휴대폰에서 보낸 요청만 적어 둠: 이름을 바꿔도 남의 요청은 안 보임
+  function own(x){var a=[];try{a=JSON.parse(localStorage.getItem('ia_req')||'[]');if(!Array.isArray(a))a=[];if(x){a=a.filter(function(y){return y[0]!==x[0]||y[1]!==x[1]});a.unshift(x);a=a.slice(0,40);localStorage.setItem('ia_req',JSON.stringify(a))}}catch(e){}return a}
+  function post(b){b.own=own();b.k=K;b.who=ME;b.s=DM?1:0;var c=new AbortController(),t=setTimeout(function(){c.abort()},40000);return fetch(API,{method:'POST',credentials:'omit',signal:c.signal,body:JSON.stringify(b)}).then(function(r){return r.json()}).finally(function(){clearTimeout(t)})}
   function er(t){var e=L.querySelector('.er');if(e)e.textContent=t||''}
   // 요청 종류: 번호 순서대로 [이름, 언제 쓰는지, 쓰는 칸 예시]
   var KD=[['오더 수정 요청하기','칠 상대나 순서를 바꾸고 싶을 때','예) 수원 말고 잠실로 바꿔 주세요'],['앱 불편사항','화면이 이상하거나 쓰기 불편할 때','예) 글씨가 작아서 잘 안 보여요'],['질문 사항','오더나 앱에서 궁금한 게 있을 때','예) 예비는 언제 치면 되나요?']],kind=-1,ty=0;RK=function(){kind=-1};window.WR=function(){return wait||Date.now()-ty<10000};
@@ -373,7 +375,7 @@ var REQ,RK;(function(){
     var a=L.querySelector('textarea'),g=L.querySelector('.go');a.value=keep;a.oninput=function(){keep=a.value;ty=Date.now();er()};
     L.querySelector('.bk').onclick=function(){kind=-1;REQ()};
     g.onclick=function(){if(wait)return;if(!a.value.trim())return er(MSG.empty);wait=true;g.disabled=true;g.textContent='보내는 중';er();
-      post({t:'req',kind:k[0],text:a.value}).then(function(r){if(r.ok){keep='';kind=-1;REQ();seq++;list=r.list;rows();var m=document.createElement('div');m.className='er';m.textContent='보냈습니다.';L.insertBefore(m,L.querySelector('.ls'))}else er(MSG[r.err]||'보내지 못했습니다. 다시 눌러 주세요.')}).catch(function(){er('보내지 못했습니다. 다시 눌러 주세요.')}).then(function(){wait=false;g.disabled=false;g.textContent='보내기'})};
+      post({t:'req',kind:k[0],text:a.value}).then(function(r){if(r.ok){if(r.one)own(r.one);keep='';kind=-1;REQ();seq++;list=r.list;rows();var m=document.createElement('div');m.className='er';m.textContent='보냈습니다.';L.insertBefore(m,L.querySelector('.ls'))}else er(MSG[r.err]||'보내지 못했습니다. 다시 눌러 주세요.')}).catch(function(){er('보내지 못했습니다. 다시 눌러 주세요.')}).then(function(){wait=false;g.disabled=false;g.textContent='보내기'})};
   };
 })();
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){if(b.dataset.t==='req'){var o=document.getElementById('rl');if(o)o.remove();if(window.RK)RK()}T=b.dataset.t;I=-1;draw();window.scrollTo(0,0)}});
