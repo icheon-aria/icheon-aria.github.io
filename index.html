@@ -154,7 +154,7 @@ h1{font:400 25px/1.15 var(--fd);margin:0;color:var(--ink);overflow-wrap:anywhere
 .map .wd{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}.map .wd.lw{font-size:12px;letter-spacing:-.8px}.g .map .tg{padding:6px 3px}.wds{margin:0}
 .tg2{display:flex;gap:6px;margin-bottom:9px}.tg2 .wd{margin:0;padding:5px 11px;font-size:14.5px}.g .d.my .nm{font-size:20px}
 .sb td.go,.st.go .sh,.sb .lg i,.g .map .go .tg,.g .pl.go .in,.wd.ow{background:#1f7a55;color:#fff}.g .map .go .tg{border-color:#3f9d76}
-.g .map .tg{min-height:56px;display:flex;flex-direction:column;justify-content:center}.g .map .go .s{font-weight:800;font-size:14px}.g .mid0{padding-top:24px}.g .mid0 .wd{margin:12px 0 4px}
+.g .map .tg{min-height:56px;display:flex;flex-direction:column;justify-content:center}.g .map .go .s{font-weight:800;font-size:14px}.g .mid0{padding-top:12px}.mbx{margin:10px -2px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7px 5px 6px;color:#fff}.mbx h3{font:400 15px/1.2 var(--fd);margin:0 0 5px;color:#fff}.mbx ul{list-style:none;margin:0;padding:0}.mbx li{padding:4px 0;border-top:1px solid var(--line);line-height:1.3;font-size:12px;word-break:keep-all}.g .map .mbx b{font:700 13.5px/1.3 inherit;font-family:inherit;font-size:13.5px;font-weight:700;margin:0 3px 0 0;letter-spacing:-.6px;overflow-wrap:anywhere}.mbx li span{font-size:12px;color:var(--mute);white-space:nowrap}.mbx li i{font-style:normal;font-size:12px;font-weight:700;color:#ffb0b0;margin-right:4px;white-space:nowrap}.mbx li i.q{color:var(--mute)}.mbx p{margin:0;padding-top:5px;border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--mute);word-break:keep-all}.g .mid0 .wd{margin:12px 0 4px}
 #nw{display:flex;align-items:center;gap:10px;background:#e8853d;color:#1c0e04;font-weight:700;border-radius:10px;padding:6px 6px 6px 14px;margin:6px 0;position:sticky;top:6px;z-index:5}#nw[hidden]{display:none}#nw span{flex:1}#nw button{background:#1c0e04;color:#fff;font-weight:700;border-radius:8px;min-height:44px;padding:0 16px}
 body:not(.who) #how{display:none}.hw{background:var(--card);border-radius:10px;margin:6px 0 4px;font-size:15px}#how[hidden]{display:none}.hw summary{min-height:44px;display:flex;align-items:center;padding:0 14px;cursor:pointer;font-weight:600;color:#dbe4fb;list-style:none}.hw summary::-webkit-details-marker{display:none}.hw summary::after{content:"";width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 auto}.hw[open] summary::after{transform:rotate(225deg);margin-top:5px}
 .hw>div{padding:0 14px 12px}.hw h3{font-size:15px;margin:4px 0 4px;color:#b4c6ff}.hw ol{margin:0 0 6px;padding-left:22px;line-height:1.6}.hw li{margin:3px 0}
@@ -254,7 +254,13 @@ function smp(s){ // TEST에서만: 클라를 1회씩 나눠 던지는 모습도 
 }
 function map(){return info()+map0()}
 function map0(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return b.stadium});
- return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(LT()?'<br>':ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다</div></div>'}
+ return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(LT()?'<br>':ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다'+mbx()+'</div></div>'}
+function mbx(){ // 가운데 아래: 내가 칠 상대 이름
+  if(!ME||LT())return '';var p=S.people.filter(function(x){return x.name===ME})[0],h='';
+  function row(n,s,g){return '<li>'+(g?(g==='예비'?'<i class="q">':'<i>')+g+'</i>':'')+'<b>'+E(n)+'</b><span>'+E(s)+'</span></li>'}
+  S.kla.forEach(function(k){if(k.who===ME)h+=row(k.target,k.stadium,'클라'+(+k.n>1?' *'+k.n:''))});
+  (p&&p.t||[]).filter(String).forEach(function(x){var q=/ \(예비\)$/.test(x),m=x.replace(/ \(예비\)$/,'').match(/^(.*)\(([^()]*)\)$/);if(m)h+=row(m[1],m[2],q?'예비':'')});
+  return h?'<div class="mbx"><h3>내가 칠 상대</h3><ul>'+h+'</ul><p>오프너 · 클라 제외<br>순서 상관 없음</p></div>':''}
 function st(){var ORD=OR(),z=ORD.length,b=B(ORD[I]),O=mk(b.stadium),p=ORD[(I+z-1)%z],n=ORD[(I+1)%z],g=b.plan==='점령';
  return '<div class="stw"><div class="nav"><button data-m="-1">'+AR(1)+p+'</button><button class="mid" data-v="1">구장 전체</button><button data-m="1">'+n+AR(0)+'</button></div><div class="pl '+(g?'go':'')+'">'+'<div class="in"><b>'+b.stadium+' 구장</b>'+(b.home?'<span class="home">홈</span>':'')+'<dl><dt>공격 점수</dt><dd>'+b.cur+'/'+b.max+'</dd><dt>구장 점령</dt><dd class="'+(g?'g':'f')+'">'+(g?'노림 +'+(b.home?10:5):'안 노림')+'</dd></dl></div></div>'+
  b.defs.slice().sort(function(x,y){return (O[y.name]?1:0)-(O[x.name]?1:0)}).map(function(d){var q=pts(d),t=d.team,m=d.atk;
@@ -325,7 +331,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='2f4e29a5f7',vb=false;
+var VER='63ae30264e',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
