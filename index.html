@@ -169,7 +169,7 @@ body.who #hd,body.who .bar,body.who .tabs{display:none}
 .pw{position:relative}.pw input{padding-right:76px}.nf .pw .ey{position:absolute;right:6px;top:6px;width:60px;height:44px;margin:0;background:none;color:#b9c6e8;font-size:15px;font-weight:600}.nf button:disabled{opacity:.6}#fp{border:1px solid #4a5878;border-radius:16px;background:var(--card);color:var(--ink);width:min(400px,calc(100vw - 32px));max-height:84vh;padding:0;overflow:auto;overscroll-behavior:contain}#fp::backdrop{background:rgba(3,6,14,.72)}
 #fp .in{padding:16px 14px 14px}#fp h2{font:400 24px/1.2 var(--fd);margin:0;color:#fff}#fp h2:focus{outline:none}#fp .ds{margin:6px 0 12px;font-size:14.5px;line-height:1.5;color:var(--mute);word-break:keep-all}
 #fp h3{font:400 17px/1.2 var(--fd);margin:14px 2px 6px;color:#b4c6ff}#fp .fr{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;background:var(--slot);border-radius:10px;padding:9px 11px;margin-bottom:6px}#fp .fr>b{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}#fp .fr ul{list-style:none;margin:0;padding:0}#fp .fr li{padding:2px 0;font-size:15.5px;font-weight:600;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}#fp .fr li span.s{font-weight:400;font-size:13.5px;color:#c3cde0;white-space:nowrap;margin-left:5px}
-#fp .fr.me{background:#e8853d;color:#1c0e04}#fp .fr.me li span.s{color:#1c0e04}#fp .fr.me .tn{background:#1c0e04;border-radius:5px;padding:2px 6px}#fp .nt{margin:10px 2px 0;font-size:14px;line-height:1.5;color:#dbe4fb;word-break:keep-all}#fp .ok2{width:100%;min-height:50px;margin-top:14px;border-radius:12px;background:#2f55c8;color:#fff;font-weight:700;font-size:17px}
+#fp .fr.me{background:#e8853d;color:#1c0e04}#fp .fr.me li span.s{color:#1c0e04}#fp .fr.me .tn{background:#1c0e04;border-radius:5px;padding:2px 6px}#fp .nt{margin:10px 2px 0;font-size:14px;line-height:1.5;color:#dbe4fb;word-break:keep-all}#fp .bt{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;margin-top:14px}#fp .bt button{min-height:50px;border-radius:12px;color:#fff;font-weight:700;font-size:17px;padding:0 6px;white-space:nowrap}#fp .ok2{background:#2f55c8}#fp .bt .no2{background:#5a6b9c;font-size:15px}
 body.pwd #how{display:none}</style></head><body><div class="w">
 <div class="g" id="hd"><h1>이천의아리아 오더</h1></div><div class="bar"><div class="sub" id="su">불러오는 중</div><button class="lk" id="nm" hidden>이름 바꾸기</button><button id="q" aria-label="도움말" hidden>?</button><button id="rf">새로고침</button></div>
 <div id="kk" hidden><span>홈 화면에 추가하려면 사파리로 열어 주세요</span><button>사파리로 열기</button></div>
@@ -258,7 +258,7 @@ function smp(s){ // TEST에서만: 클라를 1회씩 나눠 던지는 모습도 
   ds.sort(function(a,b){return a.r-b.r});
   [[0,false],[2,true]].forEach(function(q){var k=K[q[0]],x=ds.filter(function(d){return (d.st===k.stadium)===q[1]})[0];if(x){ds.splice(ds.indexOf(x),1);k.n=1;K.push({who:k.who,n:1,target:x.n,stadium:x.st})}});
 }
-var PS=''; // 먼저 칠 상대 팝업: 오프너 첫 공격과 클라 (참여 현황과 같은 내용). 오더마다 한 번만
+var PS='',PH=0; // 먼저 칠 상대 팝업: 오프너 첫 공격과 클라 (참여 현황과 같은 내용). '이번 오더에서 그만 보기'를 누르기 전까지는 앱에 들어올 때마다
 function fst(){
   var o=[],k=[];function add(a,w,x){var r=a.filter(function(z){return z.w===w})[0];if(!r)a.push(r={w:w,t:[]});r.t.push(x)}
   S.blocks.forEach(function(b){b.defs.forEach(function(d){var q=d.seq[0];if(!ban(d)&&q&&R(q.who)==='오프너')add(o,q.who,[d.name,b.stadium,0])})});
@@ -268,9 +268,11 @@ function pop(){
   if(!D.open)try{if(localStorage.getItem('ia_pop')===key)return}catch(e){}
   D.dataset.k=key;
   function sec(h,a){a.sort(function(x,y){return (y.w===ME)-(x.w===ME)});return a.length?'<h3>'+h+'</h3>'+a.map(function(r){return '<div class="fr'+(r.w===ME?' me':'')+'"><b>'+E(r.w)+'</b><ul>'+r.t.map(function(t){return '<li>'+TN(t[0],t[1])+'<span class="s">'+E(t[1])+(t[2]?' · '+t[2]+'회':'')+'</span></li>'}).join('')+'</ul></div>'}).join(''):''}
-  D.innerHTML='<div class="in"><h2 id="ft" tabindex="-1" autofocus>오프너·클라가 먼저 칠 상대</h2><p class="ds">아래 상대는 적힌 사람이 치기 전에 먼저 치지 마세요.</p>'+sec('오프너 첫 공격',f.o)+sec('클라',f.k)+'<p class="nt">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요.</p><button class="ok2">확인</button></div>';
-  function seen(){PS=D.dataset.k;try{localStorage.setItem('ia_pop',PS)}catch(e){}}
-  D.querySelector('.ok2').onclick=function(){seen();D.close()};D.onclick=function(e){if(e.target===D){seen();D.close()}};D.onclose=D.oncancel=seen;if(!D.open)D.showModal()}
+  D.innerHTML='<div class="in"><h2 id="ft" tabindex="-1" autofocus>오프너·클라가 먼저 칠 상대</h2><p class="ds">아래 상대는 적힌 사람이 치기 전에 먼저 치지 마세요.</p>'+sec('오프너 첫 공격',f.o)+sec('클라',f.k)+'<p class="nt">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요.</p><div class="bt"><button class="no2">이번 오더에서 그만 보기</button><button class="ok2">닫기</button></div></div>';
+  D.dataset.z='';function shut(){PS=D.dataset.k;D.dataset.z=1} // 닫기: 앱을 나갔다 오면 다시 뜸
+  D.querySelector('.no2').onclick=function(){shut();try{localStorage.setItem('ia_pop',PS)}catch(e){}D.close()};
+  D.querySelector('.ok2').onclick=function(){shut();D.close()};D.onclick=function(e){if(e.target===D){shut();D.close()}};D.oncancel=shut;D.onclose=function(){if(!D.dataset.z)shut()};if(!D.open)D.showModal()}
+document.addEventListener('visibilitychange',function(){if(document.hidden){PH=1;return}if(!PH)return;PH=0;PS='';if(S&&S.club&&S.blocks.length&&ME&&T==='map'&&!document.body.className)pop()});
 function map(){return info()+map0()}
 function map0(){var ORD=OR(),GO=S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return b.stadium});
  return '<div class="mapw"><div class="map'+(ME?' on':'')+'"><i class="ln"></i>'+ORD.map(function(n,i){var b=B(n),g=b.plan==='점령',s=b.max&&+b.cur>=+b.max?'점령 완료':g?'점령':b.plan==='보류'?'공격금지':'';return '<button data-i="'+i+'" class="'+(g?'go':'')+'" style="grid-area:'+XY[n]+'">'+ic(g)+(b.home?'<span class="home">홈</span>':'')+'<div class="tg"><div><b>'+n+'</b><span class="p">'+b.cur+'/'+b.max+'</span></div>'+(s?'<div class="s">'+s+'</div>':'')+my(n)+'</div></button>'}).join('')+'<div class="mid0">'+(GO.length?'<span class="wd ow">점령</span><br>점령을 노리는<br>구장<br>':'')+(LT()?'<br>':ORD.some(my)?'<span class="wd">공격할 곳</span><br>내가 칠 구장<br><br>':'')+'구장을 누르면<br>상대가 나옵니다'+mbx()+'</div></div>'}
@@ -352,7 +354,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='39473ceebe',vb=false;
+var VER='45bb01eccf',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
