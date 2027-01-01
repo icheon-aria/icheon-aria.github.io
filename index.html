@@ -245,6 +245,7 @@ function info(){if(LT())return '<div class="lt"><b>후발대입니다</b><p>지�
 var NOMID=['2026-12-28','2026-12-29','2026-12-30']; // 중간 오더 없는 날
 function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+(w[0]==='k'&&o.k>1?' *'+o.k:'')+'</span>'}).join('')}
 function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].k)h+=wds({k:o[q].k});if(o[q].a)u.a=1;if(o[q].s)u.s=1});h+=wds(u);return h?'<div class="wds">'+h+'</div>':''}
+function cut(s){(s.people||[]).concat(s.late||[]).forEach(function(p){p.t=(p.t||[]).map(function(x){return String(x).replace(/ — .*$/,'')})})} // 시트에 붙는 에이스 킬러 안내 문구는 앱에서 뺌
 function smp(s){ // TEST에서만: 클라를 1회씩 나눠 던지는 모습도 보이게
   var K=s.kla,ds=[];if(K.length<3) return;
   s.blocks.forEach(function(b){b.defs.forEach(function(d){if(!d.club&&d.rank&&d.atk.indexOf('금지')<0&&s.roles[d.atk[0]]!=='오프너'&&!K.some(function(k){return k.target===d.name}))ds.push({st:b.stadium,n:d.name,r:d.rank})})});
@@ -323,7 +324,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
   if(document.hidden||busy||!K||!S) return; busy=true;
   var c=new AbortController(),t=setTimeout(function(){c.abort()},30000);
   fetch(API+'?k='+encodeURIComponent(K)+'&p='+TK+(DM?'&s=1':''),{signal:c.signal,cache:'no-store',credentials:'omit'}).then(function(r){return r.json()}).then(function(s){
-    clearTimeout(t);busy=false;last=Date.now();if(s.err==='pw'){pwd();return}if(s.err||!s.blocks) return; if(DM)smp(s);
+    clearTimeout(t);busy=false;last=Date.now();if(s.err==='pw'){pwd();return}if(s.err||!s.blocks) return; cut(s);if(DM)smp(s);
     var ch=sig(s)!==sig(S),y=scrollY;S=s;
     if(document.body.className!=='who'||ch){draw();window.scrollTo(0,y)}
     if(ch){document.getElementById('nw').hidden=false;LG=0;log()}
@@ -331,7 +332,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='073b133fd9',vb=false;
+var VER='235293beab',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
@@ -354,7 +355,7 @@ function load(n,f){
     clearTimeout(t);end();last=Date.now();
     if(s.err==='pw'){pwd();return}
     if(s.err){S=null;document.getElementById('hd').innerHTML='<h1>이천의아리아 오더</h1>';document.getElementById('hd').hidden=false;document.getElementById('su').textContent='';say('링크가 바뀌었습니다. 단톡에 새로 올라온 링크로 열어 주세요.');return}
-    if(DM)smp(s);if(S&&S.blocks&&sig(s)!==sig(S)){document.getElementById('nw').hidden=false;LG=0}S=s;draw();log();
+    cut(s);if(DM)smp(s);if(S&&S.blocks&&sig(s)!==sig(S)){document.getElementById('nw').hidden=false;LG=0}S=s;draw();log();
   }).catch(function(){
     clearTimeout(t);
     if(n<3){setTimeout(function(){load(n+1)},[2000,4000,8000][n]);return}
