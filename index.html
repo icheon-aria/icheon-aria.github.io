@@ -262,13 +262,16 @@ var PS='',PH=0; // 먼저 칠 상대 팝업: 오프너 첫 공격과 클라 (참
 function fst(){
   var o=[],k=[];function add(a,w,x){var r=a.filter(function(z){return z.w===w})[0];if(!r)a.push(r={w:w,t:[]});r.t.push(x)}
   S.blocks.forEach(function(b){b.defs.forEach(function(d){var q=d.seq[0];if(!ban(d)&&q&&R(q.who)==='오프너')add(o,q.who,[d.name,b.stadium,0])})});
-  S.kla.forEach(function(x){add(k,x.who,[x.target,x.stadium,+x.n||1])});return {o:o,k:k}}
+  S.kla.forEach(function(x){add(k,x.who,[x.target,x.stadium,+x.n||1])});
+  if(!k.length&&S.date==='2027-01-01'&&ME==='SARERE'){ // 팝업 미리 보기: 이 날짜에 SARERE 화면에만
+    S.people.forEach(function(p){var q=R(p.name)==='오프너';if(!q&&p.name!==ME)return;(p.t||[]).filter(String).slice(0,q?3:1).forEach(function(x){var m=x.replace(/ \(예비\)$/,'').match(/^(.*)\(([^()]*)\)$/);if(m)add(q?o:k,p.name,[m[1],m[2],q?0:2])})});return {o:o,k:k,t:1}}
+  return {o:o,k:k}}
 function pop(){
   var f=fst(),D=document.getElementById('fp'),key=JSON.stringify([ME,S.club,S.date,f]);if(!f.k.length||!ME||D.open&&D.dataset.k===key||!D.open&&(PS===key||document.getElementById('hp').open))return;
   if(!D.open)try{if(localStorage.getItem('ia_pop')===key)return}catch(e){}
   D.dataset.k=key;
   function sec(h,a){a.sort(function(x,y){return (y.w===ME)-(x.w===ME)});return a.length?'<h3>'+h+'</h3>'+a.map(function(r){return '<div class="fr'+(r.w===ME?' me':'')+'"><b>'+E(r.w)+'</b><ul>'+r.t.map(function(t){return '<li>'+TN(t[0],t[1])+'<span class="s">'+E(t[1])+(t[2]?' · '+t[2]+'회':'')+'</span></li>'}).join('')+'</ul></div>'}).join(''):''}
-  D.innerHTML='<div class="in"><h2 id="ft" tabindex="-1" autofocus>오프너·클라가 먼저 칠 상대</h2><p class="ds">아래 상대는 적힌 사람이 치기 전에 먼저 치지 마세요.</p>'+sec('오프너 첫 공격',f.o)+sec('클라',f.k)+'<p class="nt">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요.</p><div class="bt"><button class="no2">이번 오더에서 그만 보기</button><button class="ok2">닫기</button></div></div>';
+  D.innerHTML='<div class="in"><h2 id="ft" tabindex="-1" autofocus>오프너·클라가 먼저 칠 상대</h2><p class="ds">'+(f.t?'미리 보기입니다. 실제 오더가 아닙니다.':'아래 상대는 적힌 사람이 치기 전에 먼저 치지 마세요.')+'</p>'+sec('오프너 첫 공격',f.o)+sec('클라',f.k)+'<p class="nt">클라 맡은 사람은 본인 공격 전에 클라부터 쓰세요.</p><div class="bt"><button class="no2">이번 오더에서 그만 보기</button><button class="ok2">닫기</button></div></div>';
   D.dataset.z='';function shut(){PS=D.dataset.k;D.dataset.z=1} // 닫기: 앱을 나갔다 오면 다시 뜸
   D.querySelector('.no2').onclick=function(){shut();try{localStorage.setItem('ia_pop',PS)}catch(e){}D.close()};
   D.querySelector('.ok2').onclick=function(){shut();D.close()};D.onclick=function(e){if(e.target===D){shut();D.close()}};D.oncancel=shut;D.onclose=function(){if(!D.dataset.z)shut()};if(!D.open)D.showModal()}
@@ -354,7 +357,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='1bbc733fbb',vb=false;
+var VER='4667b38726',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
