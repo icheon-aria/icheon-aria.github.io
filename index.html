@@ -247,7 +247,7 @@ function info(){if(LT())return '<div class="lt"><b>후발대입니다</b><p>지�
   var sp=t.some(function(x){return / \(예비\)$/.test(x)});
   if(sp)m.push(NOMID.indexOf(S.date)>=0?'적힌 상대가 이미 3승이면 '+S.blocks.filter(function(b){return b.plan==='점령'}).map(function(b){return E(b.stadium)}).join(' · ')+' 중 아직 3승 안 된 상대를 쳐 주세요.':'적힌 상대가 이미 3승이면 중간 오더를 기다려 주세요.');
   return m.map(function(x){return '<div class="w3">'+x+'</div>'}).join('')}
-var NOMID=['2026-12-28','2026-12-29','2026-12-30','2027-01-01']; // 중간 오더 없는 날
+var NOMID=['2026-12-28','2026-12-29','2026-12-30','2027-01-01','2027-01-02']; // 중간 오더 없는 날
 function wds(o){return WD.filter(function(w){return o&&o[w[0]]}).map(function(w){return '<span class="wd'+w[2]+'">'+w[1]+(w[0]==='k'&&o.k>1?' *'+o.k:'')+'</span>'}).join('')}
 function my(n){var o=mk(n),u={},h='';Object.keys(o).forEach(function(q){if(o[q].k)h+=wds({k:o[q].k});if(o[q].a)u.a=1;if(o[q].s)u.s=1});h+=wds(u);return h?'<div class="wds">'+h+'</div>':''}
 function cut(s){(s.people||[]).concat(s.late||[]).forEach(function(p){p.t=(p.t||[]).map(function(x){return String(x).replace(/ — .*$/,'')})})} // 시트에 붙는 에이스 킬러 안내 문구는 앱에서 뺌
@@ -357,7 +357,7 @@ function auto(){ // 화면을 켜 둔 동안 1분마다 조용히 확인
 }
 setInterval(auto,60000);
 // (자동 바뀜 확인 12-27) 앱 화면이 새로 올라왔으면 스스로 새 화면으로 바꿈 (요청을 쓰는 중이면 다 쓴 뒤에)
-var VER='4667b38726',vb=false;
+var VER='4b227f440d',vb=false;
 function ver(){
   if(document.hidden||vb||!K)return;vb=true;
   fetch('v.txt?z='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
